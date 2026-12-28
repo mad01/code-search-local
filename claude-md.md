@@ -18,13 +18,12 @@ Both forms read the same index and take the same query language.
 
 ### The rule
 
-1. **Any search over more than one file goes through csl.** Pattern search, symbol lookup, "which files contain", "which repos have", counts per repo, listing a repo's files, reading a file by repo and path. csl is the default, and the filesystem tools are the fallback.
+1. **Any search over more than one file goes through csl.** Pattern search, symbol lookup, "which files contain", "which repos have", counts per repo, listing a repo's files, reading a file by repo and path. `find`, `ls -R`, `Glob` over a tree, `grep -r`, `rg`, `git grep` across checkouts, and scripts that walk directories are last resorts: use them only when csl reports the repo is not indexed, or to read one or two known files.
 2. **Fleet-wide discovery is where csl matters most.** Ask csl before you walk directories or loop `grep` over checkouts. One CLI search piped through `sort | uniq -c` answers "which repos have this", `csl_count` with `group_by: repo` answers "how many per repo", and `csl_repo_lookup` with `owner`, `system` or `component` answers catalog questions.
-3. **csl before any filesystem walk.** `find`, `ls -R`, `Glob` over a tree, `grep -r`, `rg`, `git grep` across checkouts, and scripts that walk directories are last resorts. Use them only when csl reports the repo is not indexed, or to read one or two known files.
-4. **Check the repo is indexed when in doubt.** `csl_repo_lookup` (or `csl repo <name>`) resolves a name to a checkout. An empty result means csl does not index it, and plain `grep` is then correct. Say so in the answer.
-5. **Plain `grep` stays fine for filtering.** Piping another command's output through `grep`, `awk` or `jq`, or checking a line in one or two known files, is filtering and needs no csl.
-6. **A `belt[prefer-csl]` hint is a directive.** When a hook answers a `grep` or `find` with a ready csl command (the CLI form first, the `csl_search` call after it), run one of them next instead of another filesystem search. The hint already translated the pattern into zoekt syntax.
-7. **Ask about large files; read only what you will edit.** A question over a big file or many files goes to `csl_ask` first (`csl ask` on the CLI). A cheap worker model reads the files a search selects, and only its answer reaches your context. Try it before you read: a thin answer costs one cheap call, and you can still read the region after. A ranged read is for a region you will edit, since an edit needs the real lines: `csl_outline` (or `csl outline`) for the structure, then `csl_read` or `Read` with a line range. A `belt[read-size]` hint hands over the `csl_ask` call to use, then the outline call.
+3. **Check the repo is indexed when in doubt.** `csl_repo_lookup` (or `csl repo <name>`) resolves a name to a checkout. An empty result means csl does not index it, and plain `grep` is then correct. Say so in the answer.
+4. **Plain `grep` stays fine for filtering.** Piping another command's output through `grep`, `awk` or `jq`, or checking a line in one or two known files, is filtering and needs no csl.
+5. **A `belt[prefer-csl]` hint is a directive.** When a hook answers a `grep` or `find` with a ready csl command (the CLI form first, the `csl_search` call after it), run one of them next instead of another filesystem search. The hint already translated the pattern into zoekt syntax.
+6. **Ask about large files; read only what you will edit.** A question over a big file or many files goes to `csl_ask` first (`csl ask` on the CLI). A cheap worker model reads the files a search selects, and only its answer reaches your context. Try it before you read: a thin answer costs one cheap call, and you can still read the region after. A ranged read is for a region you will edit, since an edit needs the real lines: `csl_outline` (or `csl outline`) for the structure, then `csl_read` or `Read` with a line range. A `belt[read-size]` hint hands over the `csl_ask` call to use, then the outline call.
 
 ### Repo discovery and freshness
 
@@ -85,21 +84,14 @@ Every search flag is a regex, including `--repo` and `--file`. A file result pri
 
 ### Query syntax: zoekt, not grep
 
-- Two space-separated terms are AND within one file. Keep it to one or two terms and narrow with filters; three or more terms usually return nothing.
+- Two space-separated terms are AND within one file. Keep it to one or two terms and narrow with filters; three or more terms usually return nothing. Start with one distinctive term plus the filter that scopes it.
 - OR is `a|b` with no spaces, or lowercase `or`. Uppercase `OR` is a literal. `a | b` is three AND terms.
 - Filters: `repo:<re>` (not `r:`), `f:<re>` (not `file:`; regex, not glob, so `f:\.go$`), `lang:go`, `-term` to exclude, `case:yes`.
+- Every term is a regex, so escape a metacharacter you mean literally: `fmt\.Errorf`, `Greet\(`, `\[\]byte`.
 - `sym:Name` matches definitions only (functions, types, methods, classes) and skips call sites. Use it for "where is X defined". Two names: `sym:Foo|Bar`.
 - Exact phrase: `"foo bar"` on one line. Proximity: `foo.*bar`.
-- A search with zero results carries a hint: how the query parsed, how many files each term matches alone, and the term to drop. Read it before retrying. A query refused with a fix means apply the fix, not resend it.
+- A search with zero results carries a hint: how the query parsed, how many files each term matches alone, and the term to drop. Read it before retrying. A query refused with a fix means apply the fix, not resend it. The file filter is the most common over-constraint: drop it before loosening the query, and run `csl query '<query>'` to see the parse.
 - Translation: `grep -r foo` is `foo`; `grep --include='*.go' foo` is `foo f:\.go$`; `grep -v test` is `foo -test` or `-f:_test\.go`; `grep -E 'a|b'` is `a|b`; `find . -name '*.yaml' | xargs grep foo` is `foo f:\.ya?ml$`.
-
-Before the first query:
-
-- Start with one distinctive term plus the filter that scopes it (`--repo`, `--file`, `--lang`). Add a second AND term only to cut noise; a third must also sit in the same file and usually returns nothing. Join alternatives as `a|b` instead.
-- Pick the form by the question: a plain term for usages, `sym:Name` for where a thing is defined, `f:<name>$` for a file by name, `csl ask` for what the files say rather than where they are.
-- Every term is a regex, so escape a metacharacter you mean literally: `fmt\.Errorf`, `Greet\(`, `\[\]byte`.
-- A `"quoted phrase"` matches only that exact text; drop the quotes to match the words as separate AND terms.
-- On a miss, the file filter is the most common over-constraint: drop it before loosening the query. Then read the hint, fix the trap it names, and `csl query '<query>'` to see the parse.
 
 ### Fleet questions, worked
 
