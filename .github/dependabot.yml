@@ -1,8 +1,10 @@
 # Weekly version updates, one grouped pull request per ecosystem. Dependabot
 # waits 3 days by default before it proposes a new release, so a bad one can be
-# pulled first. No cooldown key is set on purpose: the default is the wait we
-# want. Security updates, a repository setting, skip the schedule, the wait and
-# these groups: they open when an advisory hits a dependency listed here.
+# pulled first. The cooldown block below takes one Go module out of that wait:
+# github.com/mad01/thismoon has the same owner as this repo. No default-days is
+# set on purpose: every other dependency keeps the default wait. Security
+# updates, a repository setting, skip the schedule, the wait and these groups:
+# they open when an advisory hits a dependency listed here.
 version: 2
 updates:
   # "fix" makes release-please cut a patch release, so new dependencies ship.
@@ -12,6 +14,9 @@ updates:
       interval: weekly
       day: monday
       time: "06:00" # UTC
+    cooldown:
+      exclude:
+        - github.com/mad01/thismoon
     groups:
       go-modules:
         patterns: ["*"]
