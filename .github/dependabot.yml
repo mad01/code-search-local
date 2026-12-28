@@ -1,26 +1,41 @@
-# Security updates only. Dependabot security updates, a repository setting,
-# open a pull request when an advisory hits a dependency listed here. The zero
-# open-pull-requests-limit turns weekly version updates off, so nothing else
-# arrives.
+# Weekly version updates, one grouped pull request per ecosystem. Dependabot
+# waits 3 days by default before it proposes a new release, so a bad one can be
+# pulled first. No cooldown key is set on purpose: the default is the wait we
+# want. Security updates, a repository setting, skip the schedule, the wait and
+# these groups: they open when an advisory hits a dependency listed here.
 version: 2
 updates:
+  # "fix" makes release-please cut a patch release, so new dependencies ship.
   - package-ecosystem: gomod
     directory: /
     schedule:
       interval: weekly
-    open-pull-requests-limit: 0
+      day: monday
+      time: "06:00" # UTC
+    groups:
+      go-modules:
+        patterns: ["*"]
+    open-pull-requests-limit: 5
+    assignees: [mad01]
     commit-message:
       prefix: fix
       include: scope
 
   # "/" covers .github/workflows only, so the composite action is listed.
+  # "ci" cuts no release.
   - package-ecosystem: github-actions
     directories:
       - /
       - /.github/actions/go-cache
     schedule:
       interval: weekly
-    open-pull-requests-limit: 0
+      day: monday
+      time: "06:00" # UTC
+    groups:
+      github-actions:
+        patterns: ["*"]
+    open-pull-requests-limit: 5
+    assignees: [mad01]
     commit-message:
       prefix: ci
       include: scope

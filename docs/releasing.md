@@ -67,7 +67,7 @@ The workflows depend on this repo configuration:
 - `ci-ok` is the one required check on `main`. It fails when any CI job fails, so the ruleset names it and nothing else.
 - Actions are limited to GitHub-owned and verified actions plus `golangci/golangci-lint-action`, `googleapis/release-please-action` and `sigstore/cosign-installer`, each pinned to a full commit SHA. A new third-party action needs a new entry in that list.
 - Two release secrets in the `release` environment (Settings, Environments): `RELEASE_APP_ID` and `RELEASE_APP_PRIVATE_KEY`. The environment runs from `main` only, so a workflow on another branch cannot read the key. release-please runs on a token minted per run from a GitHub App, not on `GITHUB_TOKEN`. The default token cannot open PRs without a repo-wide Actions toggle, and PRs it opens never run `ci.yml`. The minted token expires within the hour.
-- Dependabot security updates on: `.github/dependabot.yml` turns version updates off, so security updates are the only PRs it opens.
+- Dependabot security updates on. `.github/dependabot.yml` adds weekly version updates, one grouped PR per ecosystem, at least three days after a release.
 - Private vulnerability reporting on: `SECURITY.md` sends reports there.
 
 To set up the App (again, if it is ever lost):
