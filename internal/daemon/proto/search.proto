@@ -2,7 +2,7 @@ syntax = "proto3";
 
 package daemon;
 
-option go_package = "github.com/mad01/thismoon/services/csl/internal/daemon/proto";
+option go_package = "github.com/mad01/code-search-local/v2/internal/daemon/proto";
 
 service SearchDaemon {
   rpc Search(SearchRequest) returns (SearchResponse);

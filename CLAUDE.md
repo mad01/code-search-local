@@ -1,8 +1,8 @@
 # csl, local code search daemon and MCP server backed by zoekt
 
 Indexes local git repos and exposes them over a stdio MCP interface, a CLI,
-and a localhost web UI. Imported from `github.com/mad01/code-search-local`;
-the name is the source repo's initialism.
+and a localhost web UI. The binary is named for the repo's initials:
+code-search-local, `csl`.
 
 ## Module layout
 
@@ -95,13 +95,25 @@ internal/
                     mcpserver, so the checks cannot live there)
   web/             HTTP shell + embedded frontend (assets/index.html,
                     assets/static/app.js, app.css)
-Makefile
+evals/ask/         the worker-model eval behind csl_ask, run by hand (README)
+recipes/csl/       the ralph recipe: build, csl-web agent, MCP launcher, the
+                    rules fragment link, shell functions
+recipes/lib/       provider-env.sh, the secrets helper the launcher sources
+docs/adr/          decision records for this repo (see Decision records)
+docs/releasing.md  how releases are cut, signed and verified
+.claude-plugin/    the Claude Code plugin: registers the MCP server
+go.mod             module github.com/mad01/code-search-local/v2
+Makefile           build, install, test (runs test-recipes first), lint;
+                    includes buildinfo.mk for the version ldflags
 ```
 
-Part of the thismoon single Go module. There is no go.mod here: packages live
-under `github.com/mad01/thismoon/services/csl/...`.
+One Go module, `github.com/mad01/code-search-local/v2`. Go wants the major
+version in the module path from v2 on, so every import of this repo carries
+`/v2`, and the next major release has to change them all. `kit/`, `webkit/`
+and `buildinfo` are packages of the `github.com/mad01/thismoon` module, at the
+version `go.mod` pins.
 
-`engine/` is public API (docs/adr/0064). Its exported signatures are
+`engine/` is public API (docs/adr/0004). Its exported signatures are
 additive-only, and no `internal/` or zoekt type appears in one.
 `engine/deps_test.go` fails when it pulls in the daemon, semantic search,
 `internal/lexical` or a shell.
@@ -287,7 +299,7 @@ only `metadata.name` (component), `spec.owner` (owner), and `spec.system`
 (system), on `finder.Repo.Catalog`. A malformed descriptor is dropped
 silently so one repo's YAML never fails the walk; `csl doctor`
 (`catalog-descriptors`) surfaces it. Nothing is cached: the descriptor is
-re-read on every discovery walk. See docs/adr/0017.
+re-read on every discovery walk. See docs/adr/0001.
 
 ### zoekt query pitfalls
 
@@ -299,7 +311,7 @@ query` shows the parsed tree whenever a query returns unexpected results.
 
 `config.yaml` lives in the config directory (see Configuration). Everything
 csl writes lives in the state directory, resolved by `csl.StateDir()`
-(`services/csl/paths.go`): `$XDG_STATE_HOME/csl`, or `~/.local/state/csl`
+(`paths.go`): `$XDG_STATE_HOME/csl`, or `~/.local/state/csl`
 when that is unset. **An install whose `~/.config/csl` holds a
 `search-index/` keeps using it for state** — that directory is the probe
 `confdir.StateDir` tests (`LegacyStateProbe`), so upgrading moves no files
@@ -331,9 +343,9 @@ needs no native libs — it goes over HTTP to a local Ollama server
 (semantic/hybrid features only; lexical search has no Ollama dependency).
 
 ```bash
-make build    # ./csl binary (build metadata via ldflags, from ../../buildinfo.mk)
+make build    # ./csl binary (build metadata via ldflags, from buildinfo.mk)
 make install  # build + cp to $PREFIX/csl (default ~/code/bin) + codesign
-make test     # go test -timeout 120s ./... (unit tests use a fake embedder, no ollama needed)
+make test     # test-recipes, then go test -timeout 120s ./... (unit tests use a fake embedder, no ollama needed)
 make lint     # golangci-lint run ./...
 ```
 
@@ -380,7 +392,7 @@ Key sections:
 
 - **`dirs`**: directories to walk for git repos.
 - **`index.hosts`**: allowlist of git remote hosts. Only repos whose origin remote matches a listed host are indexed; repos with no remote are dropped whenever the list is set. The host is the literal text of the remote URL (an SSH alias counts as the host). Omit to index all repos. `csl repo --list --skipped` shows what it dropped.
-- **`index.allow_hidden_dirs`**: hidden directory names the file walk enters on top of the built-in `.github` and `.claude` (names, not paths; `.git` is refused at load). Files under an allowed hidden directory are indexed only when git tracks them. The walk (`search.WalkRepo`, `internal/search/walk.go`) is the one home of the skip rules; a change to what it visits needs an `indexFormatVersion` bump. The directory names, the size limit (`cslignore.SizeMax`, which the builder takes too) and the `.cslignore` matcher sit in `kit/cslignore`, shared with belt's large-read guard, so a change there reaches both.
+- **`index.allow_hidden_dirs`**: hidden directory names the file walk enters on top of the built-in `.github` and `.claude` (names, not paths; `.git` is refused at load). Files under an allowed hidden directory are indexed only when git tracks them. The walk (`search.WalkRepo`, `internal/search/walk.go`) is the one home of the skip rules; a change to what it visits needs an `indexFormatVersion` bump. The directory names, the size limit (`cslignore.SizeMax`, which the builder takes too) and the `.cslignore` matcher sit in thismoon's `kit/cslignore`, shared with belt's large-read guard, so a change there reaches each tool when its thismoon pin moves.
 - **`hooks.post_merge.exclude`**: repos to skip during `csl sync` / index (by absolute path or org/repo name). `hooks.post_merge.enabled` gates the deprecated `csl hooks install` (see Commands); the exclude list itself is still live and shared with `csl sync`.
 - **`sync.concurrency`**: parallel pull workers for `csl sync` (default 8).
 - **`semantic.enabled`**: whether the search daemon loads the semantic index and embedder at startup. Off by default; lexical search works either way.
@@ -421,7 +433,7 @@ Typically run as a background service: `t-man add --name csl-web -- csl web --po
 
 All handlers run the same daemon-first-then-fallback search path as the CLI and MCP server.
 
-Every route sits behind `guard` (`internal/web/server.go`, `httpserve.LocalOnly`, docs/adr/0011): a `Host` that is not `localhost`, `127.0.0.1` or `[::1]` with the web port is a 403, so a page on a name rebound to `127.0.0.1` reads nothing, and a POST from another origin is a 403, so a page cannot start a refresh. d-man's proxy sends the backend address as the `Host`, so `http://csl.this/` passes. A handler test that uses `httptest.NewRecorder` calls `routes()`, since the Host check needs a listener's address.
+Every route sits behind `guard` (`internal/web/server.go`, `httpserve.LocalOnly`, [thismoon ADR-0011](https://github.com/mad01/thismoon/blob/main/docs/adr/0011-config-conventions.md)): a `Host` that is not `localhost`, `127.0.0.1` or `[::1]` with the web port is a 403, so a page on a name rebound to `127.0.0.1` reads nothing, and a POST from another origin is a 403, so a page cannot start a refresh. d-man's proxy sends the backend address as the `Host`, so `http://csl.this/` passes. A handler test that uses `httptest.NewRecorder` calls `routes()`, since the Host check needs a listener's address.
 
 ## Commands
 
@@ -524,10 +536,11 @@ formats.
 ## Shared UI: webkit
 
 The chrome (header, theme toggle, font/size/fixation controls) comes from
-**`github.com/mad01/thismoon/webkit`**, the in-module package at the repo root
-(`webkit/`) that embeds compiled TypeScript/CSS web components. csl compiles
-against the webkit committed beside it; there is no version pin. Do NOT re-add
-palette, topbar, or theme CSS locally; those live in webkit only.
+**`github.com/mad01/thismoon/webkit`**, a package of the thismoon module that
+embeds compiled TypeScript/CSS web components. csl compiles against the webkit
+of the thismoon version `go.mod` pins, so a webkit change reaches csl with a
+pin bump. Do NOT re-add palette, topbar, or theme CSS locally; those live in
+webkit only.
 
 ### How webkit is mounted
 
@@ -612,7 +625,7 @@ auto-reload on a CSS/JS change.
 - **`app.js` no longer owns theme.** `webkit.js` + `<wk-header>` handle theme
   toggling and persistence entirely; `app.js` shouldn't duplicate that logic.
 - The MCP server (`csl mcp`) is registered in
-  the consuming repo's agent-sync `servers.json` (worked example: `examples/dotfiles/recipes/agent-config/`) with `recipes/csl/csl-env.sh mcp` as its command. An MCP host passes no login-shell env, so the launcher pulls exactly `llm.ProviderEnv` from the secrets file for csl_ask's worker; `internal/cli/env_script_test.go` keeps its list in step with kit/llm. The MCP host spawns it per session; the
+  the consuming repo's agent-sync `servers.json` (thismoon has a worked [agent-config example](https://github.com/mad01/thismoon/tree/main/examples/dotfiles/recipes/agent-config)) with `recipes/csl/csl-env.sh mcp` as its command. An MCP host passes no login-shell env, so the launcher pulls exactly `llm.ProviderEnv` from the secrets file for csl_ask's worker; `internal/cli/env_script_test.go` keeps its list in step with kit/llm. The MCP host spawns it per session; the
   web UI is `csl web --port 7424` (the `csl-web` t-man agent). There is no `csl serve`:
   `--serve` is a flag on `csl search` that runs the search daemon in the foreground.
 - **Every git csl runs in a checkout goes through `gitcmd.Command`.** csl
@@ -683,12 +696,16 @@ auto-reload on a CSS/JS change.
   `csl version` stays a bare token. Distinct from `GET /webkit/version` (see
   Shared UI: webkit above), which reports the embedded webkit asset hash.
 
+## Decision records
+
+This repo's records live in `docs/adr/NNNN-slug.md`, and code and docs point at one as `docs/adr/NNNN`. A record that governs thismoon as a whole or several of its tools stays in thismoon: a code comment names it `thismoon ADR-NNNN`, and a doc links that text to the record on GitHub.
+
 ## See also
 
-- Recipe: `recipes/csl/recipe.toml` (this repo)
-- Shared UI package: `webkit/` at the repo root
+- Recipe: `recipes/csl/recipe.toml`, loaded by ralph from the `code-search-local` recipe source; `recipes/csl/CLAUDE.md` has the details
+- Shared UI package: [`webkit/`](https://github.com/mad01/thismoon/tree/main/webkit) in thismoon
 - Deep-dive docs (not part of this pass): `docs/architecture.md`, `docs/mcp.md`, `docs/cli.md`, `docs/configuration.md`, `docs/getting-started.md`, `docs/semantic.md`, `docs/web.md`, `docs/hooks.md`
 - MCP registration: the consuming repo's agent-sync `servers.json`
-  (entry `csl`, command `recipes/csl/csl-env.sh mcp` in the sources cache; worked example `examples/dotfiles/recipes/agent-config/`), machine-private wiring (docs/adr/0006)
+  (entry `csl`, command `recipes/csl/csl-env.sh mcp` in the sources cache; thismoon has a worked [agent-config example](https://github.com/mad01/thismoon/tree/main/examples/dotfiles/recipes/agent-config)), machine-private wiring ([thismoon ADR-0006](https://github.com/mad01/thismoon/blob/main/docs/adr/0006-recipe-layering-and-platform-deps.md))
 - Route: the consuming repo's `recipes/d-man/routes.toml` overlay
-  (`csl` → `csl.this`; docs/adr/0006), machine-private wiring
+  (`csl` → `csl.this`; [thismoon ADR-0006](https://github.com/mad01/thismoon/blob/main/docs/adr/0006-recipe-layering-and-platform-deps.md)), machine-private wiring

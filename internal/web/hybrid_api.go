@@ -3,8 +3,8 @@ package web
 import (
 	"net/http"
 
-	"github.com/mad01/thismoon/services/csl/internal/hybrid"
-	"github.com/mad01/thismoon/services/csl/internal/repo/finder"
+	"github.com/mad01/code-search-local/v2/internal/hybrid"
+	"github.com/mad01/code-search-local/v2/internal/repo/finder"
 )
 
 // defaultHybridLimit is the result count used when the request omits limit.

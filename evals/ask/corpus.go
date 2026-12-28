@@ -13,7 +13,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/mad01/thismoon/services/csl/internal/ask"
+	"github.com/mad01/code-search-local/v2/internal/ask"
 )
 
 // searchLimit is how many matches one csl search may return. Files are

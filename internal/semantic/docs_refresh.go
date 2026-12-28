@@ -3,7 +3,7 @@ package semantic
 import (
 	"context"
 
-	"github.com/mad01/thismoon/services/csl/internal/repo/config"
+	"github.com/mad01/code-search-local/v2/internal/repo/config"
 )
 
 // DocsRefreshMaxFiles is the most changed files a docs search embeds before

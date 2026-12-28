@@ -5,7 +5,7 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/mad01/thismoon/services/csl/internal/syncer"
+	"github.com/mad01/code-search-local/v2/internal/syncer"
 )
 
 // lockWait is how long csl sync and csl index wait for the sync lock before

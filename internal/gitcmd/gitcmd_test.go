@@ -10,8 +10,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/mad01/thismoon/services/csl/internal/gitcmd"
-	"github.com/mad01/thismoon/services/csl/internal/gitcmd/gitcmdtest"
+	"github.com/mad01/code-search-local/v2/internal/gitcmd"
+	"github.com/mad01/code-search-local/v2/internal/gitcmd/gitcmdtest"
 )
 
 // behindURL is the origin URL of the clones a pull test makes; each clone's

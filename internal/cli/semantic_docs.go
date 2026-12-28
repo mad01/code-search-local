@@ -9,8 +9,8 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/mad01/thismoon/services/csl/internal/mcpserver"
-	"github.com/mad01/thismoon/services/csl/internal/semantic"
+	"github.com/mad01/code-search-local/v2/internal/mcpserver"
+	"github.com/mad01/code-search-local/v2/internal/semantic"
 )
 
 var (
@@ -40,7 +40,7 @@ Build the index first, and again after changing the sources or the model:
 
 A search keeps the index fresh for small edits: before it answers it embeds
 up to ` + strconv.Itoa(semantic.DocsRefreshMaxFiles) + ` files changed since the build, ` +
-	strconv.Itoa(semantic.DocsRefreshMaxBytes>>10) + ` KB together (about 3 s at most), and drops
+		strconv.Itoa(semantic.DocsRefreshMaxBytes>>10) + ` KB together (about 3 s at most), and drops
 removed ones. With more changed, or the model not ready, it answers from
 the index as built, still dropping removed ones; with another index run
 holding the lock, it answers from what it embedded without saving it.

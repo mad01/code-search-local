@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/mad01/thismoon/services/csl/internal/repo/finder"
+	"github.com/mad01/code-search-local/v2/internal/repo/finder"
 )
 
 // fixtureRepo lays out a small Go repo. Reference counts, with test files

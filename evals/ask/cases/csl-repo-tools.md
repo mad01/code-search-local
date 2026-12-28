@@ -2,9 +2,10 @@
 id: csl-repo-tools
 title: The repo tools csl registers
 split: train
+repo: mad01/code-search-local
 query: 'registerRepoTools'
 file: 'mcpserver/'
-anchors: [services/csl/internal/mcpserver/tools_repo.go]
+anchors: [internal/mcpserver/tools_repo.go]
 max_files: 2
 max_answer_chars: 1200
 expected:

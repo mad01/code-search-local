@@ -4,7 +4,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/mad01/thismoon/services/csl/internal/gitcmd/gitcmdtest"
+	"github.com/mad01/code-search-local/v2/internal/gitcmd/gitcmdtest"
 )
 
 // TestGitReadsStartNoProgramTheRepoNames: a repo whose own config names a

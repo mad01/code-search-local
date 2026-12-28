@@ -8,12 +8,12 @@ import (
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 	"github.com/spf13/cobra"
 
+	"github.com/mad01/code-search-local/v2"
+	"github.com/mad01/code-search-local/v2/internal/ask"
+	"github.com/mad01/code-search-local/v2/internal/mcpserver"
+	"github.com/mad01/code-search-local/v2/internal/repo/config"
 	"github.com/mad01/thismoon/buildinfo"
 	"github.com/mad01/thismoon/kit/agentdoc"
-	"github.com/mad01/thismoon/services/csl"
-	"github.com/mad01/thismoon/services/csl/internal/ask"
-	"github.com/mad01/thismoon/services/csl/internal/mcpserver"
-	"github.com/mad01/thismoon/services/csl/internal/repo/config"
 )
 
 var mcpCmd = &cobra.Command{

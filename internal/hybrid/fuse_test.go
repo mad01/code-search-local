@@ -3,8 +3,8 @@ package hybrid
 import (
 	"testing"
 
-	"github.com/mad01/thismoon/services/csl/internal/search"
-	"github.com/mad01/thismoon/services/csl/internal/semantic"
+	"github.com/mad01/code-search-local/v2/internal/search"
+	"github.com/mad01/code-search-local/v2/internal/semantic"
 )
 
 func lex(repo, file string, line int) search.Match {

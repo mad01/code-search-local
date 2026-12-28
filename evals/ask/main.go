@@ -3,7 +3,6 @@
 // worker model, and is graded on the facts it must carry, the names it
 // must not invent, and the size of the answer.
 //
-//	cd services/csl
 //	go run ./evals/ask -list                    # the sign-off document, no network
 //	go run ./evals/ask -oracle                  # grading sanity check, no network
 //	go run ./evals/ask -arms haiku55 -reps 1 -filter validmode   # one call on the auto-picked backend

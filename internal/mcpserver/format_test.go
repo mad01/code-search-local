@@ -13,8 +13,8 @@ import (
 
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 
-	"github.com/mad01/thismoon/services/csl/internal/mcpformat"
-	"github.com/mad01/thismoon/services/csl/internal/repo/config/configtest"
+	"github.com/mad01/code-search-local/v2/internal/mcpformat"
+	"github.com/mad01/code-search-local/v2/internal/repo/config/configtest"
 )
 
 // stubInput and stubOutput exercise withFormat without touching csl state.

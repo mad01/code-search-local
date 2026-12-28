@@ -3,7 +3,7 @@ package web
 import (
 	"net/http"
 
-	"github.com/mad01/thismoon/services/csl/internal/repo/finder"
+	"github.com/mad01/code-search-local/v2/internal/repo/finder"
 )
 
 // semanticHitJSON is one hit in the /api/semantic_search payload. FileURL links

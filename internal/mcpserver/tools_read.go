@@ -8,8 +8,8 @@ import (
 
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 
-	"github.com/mad01/thismoon/services/csl/internal/linerange"
-	"github.com/mad01/thismoon/services/csl/internal/repo/repopath"
+	"github.com/mad01/code-search-local/v2/internal/linerange"
+	"github.com/mad01/code-search-local/v2/internal/repo/repopath"
 )
 
 // readInput is the typed input for the csl_read tool.

@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/mad01/thismoon/services/csl/internal/cli"
+	"github.com/mad01/code-search-local/v2/internal/cli"
 )
 
 func main() {

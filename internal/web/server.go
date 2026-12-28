@@ -7,11 +7,11 @@ import (
 	"net/http"
 	"time"
 
+	"github.com/mad01/code-search-local/v2/internal/refresh"
+	"github.com/mad01/code-search-local/v2/internal/repo/finder"
+	"github.com/mad01/code-search-local/v2/internal/search"
 	"github.com/mad01/thismoon/buildinfo"
 	"github.com/mad01/thismoon/kit/httpserve"
-	"github.com/mad01/thismoon/services/csl/internal/refresh"
-	"github.com/mad01/thismoon/services/csl/internal/repo/finder"
-	"github.com/mad01/thismoon/services/csl/internal/search"
 	"github.com/mad01/thismoon/webkit"
 )
 
@@ -61,7 +61,7 @@ func (s *Server) Handler() http.Handler {
 }
 
 // guard refuses, before any route, a request that a web page could have
-// sent (docs/adr/0011): one whose Host is not a loopback name with the port
+// sent (thismoon ADR-0011): one whose Host is not a loopback name with the port
 // csl web listens on, and a cross-origin request that changes state, such
 // as POST /api/refresh (httpserve.LocalOnly). The pages csl web serves, the
 // same pages through d-man's proxy, and curl pass.

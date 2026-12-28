@@ -5,9 +5,9 @@ import (
 	"fmt"
 	"io"
 
-	"github.com/mad01/thismoon/services/csl/internal/repo/config"
-	"github.com/mad01/thismoon/services/csl/internal/repo/finder"
-	"github.com/mad01/thismoon/services/csl/internal/semantic"
+	"github.com/mad01/code-search-local/v2/internal/repo/config"
+	"github.com/mad01/code-search-local/v2/internal/repo/finder"
+	"github.com/mad01/code-search-local/v2/internal/semantic"
 )
 
 // runDocsSync brings the docs index in step with semantic.docs.sources after
@@ -38,7 +38,7 @@ func runDocsSync(ctx context.Context, w io.Writer, cfg *config.Config, repos []f
 		Repos:   repos,
 	})
 	if ix.Embedded() {
-		// A bulk run that embedded a file unloads the model (docs/adr/0053).
+		// A bulk run that embedded a file unloads the model (docs/adr/0003).
 		_ = emb.Unload(context.Background())
 	}
 	if err != nil {

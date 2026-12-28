@@ -4,7 +4,7 @@ import (
 	"regexp"
 	"testing"
 
-	"github.com/mad01/thismoon/services/csl/internal/zoektquery"
+	"github.com/mad01/code-search-local/v2/internal/zoektquery"
 )
 
 // TestLiteral pins the quoting a string needs to stay one zoekt atom: regexp

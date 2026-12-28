@@ -8,9 +8,9 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/mad01/thismoon/services/csl/internal/repo/finder"
-	"github.com/mad01/thismoon/services/csl/internal/search"
-	"github.com/mad01/thismoon/services/csl/internal/worktree/worktreetest"
+	"github.com/mad01/code-search-local/v2/internal/repo/finder"
+	"github.com/mad01/code-search-local/v2/internal/search"
+	"github.com/mad01/code-search-local/v2/internal/worktree/worktreetest"
 )
 
 // Index indexes a two-file repo named test/repo, a git repo with one

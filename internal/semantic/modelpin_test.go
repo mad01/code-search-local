@@ -14,9 +14,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/mad01/thismoon/services/csl/internal/repo/config"
-	"github.com/mad01/thismoon/services/csl/internal/repo/finder"
-	"github.com/mad01/thismoon/services/csl/internal/semantic/pintest"
+	"github.com/mad01/code-search-local/v2/internal/repo/config"
+	"github.com/mad01/code-search-local/v2/internal/repo/finder"
+	"github.com/mad01/code-search-local/v2/internal/semantic/pintest"
 )
 
 // otherHash is a well-formed SHA-256 no test file hashes to.

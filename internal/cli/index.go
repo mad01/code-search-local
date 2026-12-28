@@ -12,15 +12,15 @@ import (
 
 	"github.com/spf13/cobra"
 
+	"github.com/mad01/code-search-local/v2/internal/daemon"
+	"github.com/mad01/code-search-local/v2/internal/indexbuild"
+	"github.com/mad01/code-search-local/v2/internal/queue"
+	"github.com/mad01/code-search-local/v2/internal/repo/config"
+	"github.com/mad01/code-search-local/v2/internal/repo/finder"
+	"github.com/mad01/code-search-local/v2/internal/search"
+	"github.com/mad01/code-search-local/v2/internal/semantic"
+	"github.com/mad01/code-search-local/v2/internal/syncer"
 	"github.com/mad01/thismoon/kit/progstatus"
-	"github.com/mad01/thismoon/services/csl/internal/daemon"
-	"github.com/mad01/thismoon/services/csl/internal/indexbuild"
-	"github.com/mad01/thismoon/services/csl/internal/queue"
-	"github.com/mad01/thismoon/services/csl/internal/repo/config"
-	"github.com/mad01/thismoon/services/csl/internal/repo/finder"
-	"github.com/mad01/thismoon/services/csl/internal/search"
-	"github.com/mad01/thismoon/services/csl/internal/semantic"
-	"github.com/mad01/thismoon/services/csl/internal/syncer"
 )
 
 var (
@@ -659,7 +659,7 @@ func runIndexSemantic(cmd *cobra.Command, repoFilter string, status *progstatus.
 	if err := emb.CheckModel(ctx); err != nil {
 		return fmt.Errorf("embedding backend not ready: %w", err)
 	}
-	// A bulk run unloads the model when it ends (docs/adr/0053).
+	// A bulk run unloads the model when it ends (docs/adr/0003).
 	defer func() { _ = emb.Unload(context.Background()) }()
 
 	tty := false
@@ -710,7 +710,7 @@ func runIndexSemantic(cmd *cobra.Command, repoFilter string, status *progstatus.
 	fmt.Fprintln(cmd.OutOrStdout(), summary)
 
 	// A running daemon holds the index from before the rebuild. Shut it down,
-	// best-effort, so the next query loads the new one (docs/adr/0053).
+	// best-effort, so the next query loads the new one (docs/adr/0003).
 	_ = daemon.Shutdown(daemon.DefaultSocketPath())
 
 	// The docs index's build fails the same way: what was refused is listed

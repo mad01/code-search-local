@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/mad01/thismoon/services/csl/internal/semantic/pintest"
+	"github.com/mad01/code-search-local/v2/internal/semantic/pintest"
 )
 
 // pinConfig is a config body with the docs index switched by enabled and

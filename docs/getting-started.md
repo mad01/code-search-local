@@ -12,29 +12,28 @@ minutes.
   `git` for pull and fingerprinting.
 - At least one local git checkout.
 - [mise](https://mise.jdx.dev) for the install. Building from a
-  checkout instead needs Go 1.27.4 or newer and the Xcode Command Line Tools
+  checkout instead needs the Go version in `go.mod` and the Xcode Command Line Tools
   (`xcode-select --install`), because csl compiles its tree-sitter grammars
   with cgo. The prebuilt tarball has them compiled in and needs neither.
 - Optional, for semantic search only: [Ollama](https://ollama.com) (step 9).
 
 ## 1. Install
 
-With mise. Every thismoon component releases from one repository under its own
-tag prefix, so mise needs a tool alias plus the `csl/` prefix:
+With mise. Releases are tagged plain `vX.Y.Z`, so it needs no tool alias and no
+`version_prefix`:
 
 ```sh
-mise tool-alias set csl github:mad01/thismoon
-mise use -g "csl[version_prefix=csl/]"
+mise use -g github:mad01/code-search-local
 ```
 
-While the repository is private, set `MISE_GITHUB_TOKEN` to a token with read
-access first (`gh auth token` works when the GitHub CLI is logged in).
+mise installs the binary, named `csl`, and nothing else. The steps below do the
+rest.
 
 From a checkout, when you want to build it yourself:
 
 ```sh
-git clone https://github.com/mad01/thismoon.git
-cd thismoon/services/csl
+git clone https://github.com/mad01/code-search-local.git
+cd code-search-local
 make install    # builds with version metadata, installs to ~/code/bin/csl, codesigns
 ```
 
@@ -128,7 +127,7 @@ Indexing 17 repo(s)...
   [1/17] myorg/service-a
   ...
 myorg/service-a/internal/walker/walker.go
-mad01/thismoon/services/csl/internal/repo/finder/walker.go
+mad01/code-search-local/internal/repo/finder/walker.go
 ```
 
 Nothing has to be running. Each query pings a background search server on a
@@ -254,8 +253,8 @@ Registering the server only makes the tools available. The fragment is what
 stops Claude from reaching for `grep` and `find` first, and it keeps the
 agent on lexical search unless you enable semantic search in step 9.
 
-If you also run [belt](../../../tools/belt/README.md), the thismoon hook set
-for Claude Code, its `prefer-csl` hint closes the loop from the other side.
+If you also run [belt](https://github.com/mad01/belt), a hook set for Claude
+Code, its `prefer-csl` hint closes the loop from the other side.
 When the agent runs a multi-file `grep` or `find` inside a repo csl indexes,
 the hook hands back the equivalent `csl search` command. The `csl_search`
 call follows it, and both carry the pattern already translated to zoekt
@@ -263,9 +262,9 @@ syntax. It reads csl's shard listing from disk and
 launches no csl process. The hint is on by default once belt's hooks are
 registered (`hints.prefer-csl.enabled` in belt's config); the hooks block to
 register is in
-[`tools/belt/docs/hooks.md`](../../../tools/belt/docs/hooks.md#prefer-csl-bash)
-and the worked settings example in
-`examples/dotfiles/recipes/agent-config/settings.json`.
+[belt's hooks doc](https://github.com/mad01/belt/blob/main/docs/hooks.md#prefer-csl-bash)
+and the worked settings example is thismoon's
+[`agent-config/settings.json`](https://github.com/mad01/thismoon/blob/main/examples/dotfiles/recipes/agent-config/settings.json).
 
 ## 8. Optional: the web UI as a background service
 
@@ -297,7 +296,7 @@ plist, so the path has to be the right one at add time. A bare `csl` resolves
 to whatever comes first on PATH, which under `mise activate` is the versioned
 install directory, the same path `mise which csl` prints. So an agent
 registered with either would keep running the old build after
-`mise upgrade csl`. The shim points at whatever version mise currently has.
+`mise upgrade`. The shim points at whatever version mise currently has.
 After an upgrade, `t-man restart csl-web` picks it up, and the
 web-ui-version-skew check in `csl doctor` tells you when the running process
 is behind the binary on PATH.

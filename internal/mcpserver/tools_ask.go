@@ -10,11 +10,11 @@ import (
 
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 
+	"github.com/mad01/code-search-local/v2/internal/ask"
+	"github.com/mad01/code-search-local/v2/internal/lexical"
+	"github.com/mad01/code-search-local/v2/internal/repo/config"
+	"github.com/mad01/code-search-local/v2/internal/worktree"
 	"github.com/mad01/thismoon/kit/llm"
-	"github.com/mad01/thismoon/services/csl/internal/ask"
-	"github.com/mad01/thismoon/services/csl/internal/lexical"
-	"github.com/mad01/thismoon/services/csl/internal/repo/config"
-	"github.com/mad01/thismoon/services/csl/internal/worktree"
 )
 
 // csl_ask is the bulk reader: a question over the files a search selects,
@@ -36,7 +36,7 @@ const askSearchLimit = 500
 // AskMinLines is the file length from which csl_ask beats a whole-file read
 // when only an answer is needed. The csl_ask and csl_read descriptions and
 // `csl ask --help` state it. belt's read-size hint fires at the same length
-// (readSizeMinLines in tools/belt/internal/hint/readsize.go), so the two
+// (readSizeMinLines in belt's internal/hint/readsize.go), so the two
 // move together.
 const AskMinLines = 300
 

@@ -9,9 +9,9 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/mad01/thismoon/services/csl/internal/queue"
-	"github.com/mad01/thismoon/services/csl/internal/repo/config"
-	"github.com/mad01/thismoon/services/csl/internal/repo/finder"
+	"github.com/mad01/code-search-local/v2/internal/queue"
+	"github.com/mad01/code-search-local/v2/internal/repo/config"
+	"github.com/mad01/code-search-local/v2/internal/repo/finder"
 )
 
 // hookMarkerPrefix is the common prefix for version-agnostic hook detection.
@@ -23,7 +23,7 @@ const hookMarker = hookMarkerPrefix + " post-merge v2"
 
 // hookScript renders the post-merge hook. The hook only appends the repo path
 // to the queue file, and queuePath is written into it at install time
-// (docs/adr/0036).
+// (docs/adr/0002).
 func hookScript(queuePath string) string {
 	return `#!/usr/bin/env sh
 ` + hookMarker + `

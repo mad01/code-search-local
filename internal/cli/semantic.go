@@ -7,10 +7,10 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/mad01/thismoon/services/csl/internal/daemon"
-	pb "github.com/mad01/thismoon/services/csl/internal/daemon/proto"
-	"github.com/mad01/thismoon/services/csl/internal/search"
-	"github.com/mad01/thismoon/services/csl/internal/semantic"
+	"github.com/mad01/code-search-local/v2/internal/daemon"
+	pb "github.com/mad01/code-search-local/v2/internal/daemon/proto"
+	"github.com/mad01/code-search-local/v2/internal/search"
+	"github.com/mad01/code-search-local/v2/internal/semantic"
 )
 
 var (

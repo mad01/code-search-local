@@ -11,8 +11,8 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/mad01/code-search-local/v2/internal/repo/finder"
 	"github.com/mad01/thismoon/kit/cslignore"
-	"github.com/mad01/thismoon/services/csl/internal/repo/finder"
 )
 
 // setupTestRepo creates a temp directory with a known file structure and

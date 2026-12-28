@@ -9,7 +9,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/mad01/thismoon/services/csl/internal/gitcmd"
+	"github.com/mad01/code-search-local/v2/internal/gitcmd"
 )
 
 // A checkout's own git config can name a program for a pull to start: the

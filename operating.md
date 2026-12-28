@@ -57,8 +57,8 @@ its own, and results name the repo org/repo@branch.
 
 The working directory never narrows a CLI query on its own: a fleet-wide
 search run from inside a worktree still covers the fleet. The one exception
-is a `--repo` that selects only the worktree's repo (`'thismoon$'`, not
-`thismoon` when thismoon-arcade also exists). The CLI then answers from the
+is a `--repo` that selects only the worktree's repo (`'shop$'`, not
+`shop` when shop-web also exists). The CLI then answers from the
 worktree and says so on stderr; `--no-worktree` keeps it on the main
 index. A call without either never opens a worktree index.
 

@@ -12,11 +12,11 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/mad01/thismoon/services/csl/internal/repo/finder"
-	"github.com/mad01/thismoon/services/csl/internal/search"
-	"github.com/mad01/thismoon/services/csl/internal/semantic"
-	"github.com/mad01/thismoon/services/csl/internal/semantic/pintest"
-	"github.com/mad01/thismoon/services/csl/internal/syncer"
+	"github.com/mad01/code-search-local/v2/internal/repo/finder"
+	"github.com/mad01/code-search-local/v2/internal/search"
+	"github.com/mad01/code-search-local/v2/internal/semantic"
+	"github.com/mad01/code-search-local/v2/internal/semantic/pintest"
+	"github.com/mad01/code-search-local/v2/internal/syncer"
 )
 
 // refreshEnv builds the docs index for the docs fixture's acme/a, served by

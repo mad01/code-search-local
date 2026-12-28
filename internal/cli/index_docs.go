@@ -10,11 +10,11 @@ import (
 
 	"github.com/spf13/cobra"
 
+	"github.com/mad01/code-search-local/v2/internal/mcpserver"
+	"github.com/mad01/code-search-local/v2/internal/repo/config"
+	"github.com/mad01/code-search-local/v2/internal/search"
+	"github.com/mad01/code-search-local/v2/internal/semantic"
 	"github.com/mad01/thismoon/kit/progstatus"
-	"github.com/mad01/thismoon/services/csl/internal/mcpserver"
-	"github.com/mad01/thismoon/services/csl/internal/repo/config"
-	"github.com/mad01/thismoon/services/csl/internal/search"
-	"github.com/mad01/thismoon/services/csl/internal/semantic"
 )
 
 // runIndexDocs brings the docs index in step with semantic.docs.sources:
@@ -68,7 +68,7 @@ func runIndexDocs(cmd *cobra.Command, status *progstatus.Reporter) error {
 		return buildErr
 	})
 	if ix.Embedded() {
-		// A bulk run that embedded a file unloads the model (docs/adr/0053).
+		// A bulk run that embedded a file unloads the model (docs/adr/0003).
 		_ = emb.Unload(context.Background())
 	}
 	report.Write(cmd.OutOrStdout())

@@ -10,9 +10,9 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/mad01/thismoon/services/csl/internal/docscope"
-	"github.com/mad01/thismoon/services/csl/internal/repo/config"
-	"github.com/mad01/thismoon/services/csl/internal/repo/repopath"
+	"github.com/mad01/code-search-local/v2/internal/docscope"
+	"github.com/mad01/code-search-local/v2/internal/repo/config"
+	"github.com/mad01/code-search-local/v2/internal/repo/repopath"
 )
 
 const (

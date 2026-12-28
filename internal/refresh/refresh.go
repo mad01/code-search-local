@@ -17,9 +17,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/mad01/thismoon/services/csl/internal/repo/config"
-	"github.com/mad01/thismoon/services/csl/internal/search"
-	"github.com/mad01/thismoon/services/csl/internal/syncer"
+	"github.com/mad01/code-search-local/v2/internal/repo/config"
+	"github.com/mad01/code-search-local/v2/internal/search"
+	"github.com/mad01/code-search-local/v2/internal/syncer"
 )
 
 // heartbeat is how often the loop wakes to check whether a cycle is due. Short

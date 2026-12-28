@@ -355,7 +355,7 @@ Resolves `--repo` against every configured repo using substring match (not regex
 ### Examples
 
 ```sh
-csl read internal/cli/root.go --repo thismoon
+csl read internal/cli/root.go --repo code-search-local
 csl read main.go --repo thismoon --start-line 10 --end-line 30
 csl read README.md --repo thismoon --json
 ```
@@ -398,10 +398,10 @@ The answer prints on stdout and one footer line on stderr: `corpus: N files, L l
 ### Examples
 
 ```sh
-csl ask "which flags does csl search accept" -q 'sym:searchCmd' --repo thismoon
+csl ask "which flags does csl search accept" -q 'sym:searchCmd' --repo code-search-local
 csl ask "how does each service resolve its port" -q 'ResolvedPort' -q 'DefaultPort' --per-repo
 csl search 'backoff' --file '\.go$' --limit 5000 | csl ask "how is the backoff computed" --files-from -
-csl ask "what does this file do" -q 'f:^services/csl/internal/cli/search\.go$' --repo '^mad01/thismoon$' --json
+csl ask "what does this file do" -q 'f:^internal/cli/search\.go$' --repo '^mad01/code-search-local$' --json
 ```
 
 ---
@@ -433,11 +433,11 @@ Prints every definition the tree-sitter extractor finds in `<repo>`, or under `[
 ### Examples
 
 ```sh
-csl outline thismoon
-csl outline thismoon services/csl/internal
-csl outline thismoon --kinds struct,interface --limit 20
-csl outline thismoon docs --kinds section
-csl outline thismoon services/csl --json
+csl outline code-search-local
+csl outline code-search-local internal/search
+csl outline code-search-local --kinds struct,interface --limit 20
+csl outline code-search-local docs --kinds section
+csl outline code-search-local engine --json
 ```
 
 ---
@@ -904,7 +904,7 @@ Plain output is the bare version token — the cross-tool convention sibling too
 {
   "version": "98b59d9",
   "commit": "98b59d992678fdf3b67f3e32911fae98d73165b2",
-  "tag": "csl/v0.8.0",
+  "tag": "v2.1.0",
   "build_time": "2026-08-13T19:47:44Z"
 }
 ```

@@ -1,0 +1,129 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+# A new push to a PR cancels that PR's older run. Pushes to main key on the
+# commit, so every main commit keeps its run and its cache save.
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+
+jobs:
+  go:
+    name: Lint, vet, test, build
+    runs-on: ubuntu-latest
+    # The tree-sitter grammars compile as C. The runner image has a C
+    # compiler; naming cgo here makes a missing one fail the build instead of
+    # turning cgo off.
+    env:
+      CGO_ENABLED: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+          cache: false
+
+      - uses: ./.github/actions/go-cache
+        with:
+          scope: go
+
+      - uses: golangci/golangci-lint-action@ba0d7d2ec06a0ea1cb5fa41b2e4a3ab91d21278a # v9
+        with:
+          version: v2.15.0
+
+      - name: Vet
+        run: go vet ./...
+
+      # No test here calls a model or needs Ollama: the suite runs against
+      # stand-in servers. The one real-model test, TestManualE2E, skips unless
+      # CSL_MANUAL_E2E is set, and the evals/ask suite runs only by hand. Set
+      # neither that variable nor a provider key in this workflow.
+      - name: Test
+        run: go test ./...
+
+      - name: Build
+        run: go build ./...
+
+      - uses: ./.github/actions/go-cache
+        with:
+          scope: go
+          save: "true"
+
+  repo:
+    name: Docs index, scripts and plugin manifests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # llms.txt is the docs index agents and LLM crawlers read. A doc with
+      # no line there is invisible to them, and a link to a moved file is
+      # dead: fail the PR on either.
+      - name: llms.txt covers the docs and every link resolves
+        run: |
+          fail=0
+          for f in *.md docs/*.md docs/adr/*.md; do
+            case "$f" in AGENTS.md | CLAUDE.md | CHANGELOG.md | SECURITY.md) continue ;; esac
+            grep -qF "/main/${f})" llms.txt || { echo "::error file=llms.txt::${f} has no line in llms.txt"; fail=1; }
+          done
+          while IFS= read -r p; do
+            [ -e "$p" ] || { echo "::error file=llms.txt::llms.txt links to ${p}, which does not exist"; fail=1; }
+          done < <(grep -o '/main/[^)]*' llms.txt | sed 's|^/main/||')
+          exit "$fail"
+
+      # The release job packs the MCP registry bundle with this script; its
+      # test packs server.json around a stand-in binary and holds the file to
+      # the limits a publish would fail on.
+      - name: MCP registry pack script passes its test
+        run: bash .github/scripts/mcpb-pack-test.sh
+
+      # The MCP launcher sources recipes/lib/provider-env.sh to pull only the
+      # worker's provider vars from the secrets file; its test holds that line.
+      - name: Recipe helpers pass their tests
+        run: make test-recipes
+
+      # The claude CLI is not on the runner, so plain jq stands in for
+      # `claude plugin validate`: both manifests parse, and the marketplace
+      # lists the plugin under the name plugin.json gives it.
+      - name: Plugin manifests parse and agree on the name
+        run: |
+          for f in .claude-plugin/plugin.json .claude-plugin/marketplace.json; do
+            jq empty "$f" || { echo "::error file=${f}::${f} is not valid JSON"; exit 1; }
+          done
+          name=$(jq -r '.name' .claude-plugin/plugin.json)
+          listed=$(jq -r '.plugins[].name' .claude-plugin/marketplace.json)
+          if [ "$listed" != "$name" ]; then
+            echo "::error file=.claude-plugin/marketplace.json::marketplace.json lists '${listed}', plugin.json names '${name}'"
+            exit 1
+          fi
+
+  # The one check the main ruleset requires. It needs every other job and
+  # fails unless each of them succeeded, so a failed, cancelled or skipped
+  # job blocks the merge.
+  ci-ok:
+    needs:
+      - go
+      - repo
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Every needed job succeeded
+        env:
+          NEEDS: ${{ toJSON(needs) }}
+        run: |
+          echo "$NEEDS" | jq -r 'to_entries[] | "\(.key): \(.value.result)"'
+          bad=$(echo "$NEEDS" | jq -r '[to_entries[]
+            | select(.value.result != "success")
+            | .key] | join(", ")')
+          if [ -n "$bad" ]; then
+            echo "::error::did not succeed: $bad"
+            exit 1
+          fi

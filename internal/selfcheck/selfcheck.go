@@ -15,15 +15,15 @@ import (
 	"strings"
 	"sync"
 
+	"github.com/mad01/code-search-local/v2/internal/ask"
+	"github.com/mad01/code-search-local/v2/internal/daemon"
+	"github.com/mad01/code-search-local/v2/internal/repo/catalogspec"
+	"github.com/mad01/code-search-local/v2/internal/repo/config"
+	"github.com/mad01/code-search-local/v2/internal/repo/finder"
+	"github.com/mad01/code-search-local/v2/internal/search"
+	"github.com/mad01/code-search-local/v2/internal/semantic"
 	"github.com/mad01/thismoon/kit/doctor"
 	"github.com/mad01/thismoon/kit/llm"
-	"github.com/mad01/thismoon/services/csl/internal/ask"
-	"github.com/mad01/thismoon/services/csl/internal/daemon"
-	"github.com/mad01/thismoon/services/csl/internal/repo/catalogspec"
-	"github.com/mad01/thismoon/services/csl/internal/repo/config"
-	"github.com/mad01/thismoon/services/csl/internal/repo/finder"
-	"github.com/mad01/thismoon/services/csl/internal/search"
-	"github.com/mad01/thismoon/services/csl/internal/semantic"
 )
 
 // Checks returns the csl check list. The first seven cover what csl needs to
@@ -183,7 +183,7 @@ func reposDiscovered(s shared) doctor.Check {
 
 // catalogDescriptors verifies the catalog descriptors discovery found can be
 // read. Discovery drops a broken descriptor silently, so this is where the
-// drop becomes visible (docs/adr/0017): it fails naming every descriptor
+// drop becomes visible (docs/adr/0001): it fails naming every descriptor
 // that exists and cannot be read or followed. A fleet where no repo carries
 // one passes with a note, since that is the state where --owner and
 // --system lookups match nothing and the reader may not know why.

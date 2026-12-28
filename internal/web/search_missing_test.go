@@ -9,12 +9,12 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/mad01/thismoon/services/csl/internal/indexbuild"
-	"github.com/mad01/thismoon/services/csl/internal/indexbuild/indexbuildtest"
-	"github.com/mad01/thismoon/services/csl/internal/repo/config"
-	"github.com/mad01/thismoon/services/csl/internal/repo/finder"
-	"github.com/mad01/thismoon/services/csl/internal/search"
-	"github.com/mad01/thismoon/services/csl/internal/syncer"
+	"github.com/mad01/code-search-local/v2/internal/indexbuild"
+	"github.com/mad01/code-search-local/v2/internal/indexbuild/indexbuildtest"
+	"github.com/mad01/code-search-local/v2/internal/repo/config"
+	"github.com/mad01/code-search-local/v2/internal/repo/finder"
+	"github.com/mad01/code-search-local/v2/internal/search"
+	"github.com/mad01/code-search-local/v2/internal/syncer"
 )
 
 // betaGammaNote is the note of a search that leaves out acme/beta and

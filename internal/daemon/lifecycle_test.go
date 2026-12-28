@@ -6,7 +6,7 @@ import (
 	"strconv"
 	"testing"
 
-	"github.com/mad01/thismoon/services/csl"
+	"github.com/mad01/code-search-local/v2"
 )
 
 // TestDefaultPaths covers both sides of the state-directory migration: a

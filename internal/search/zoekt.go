@@ -13,9 +13,9 @@ import (
 	"github.com/sourcegraph/zoekt/index"
 	zoektsearch "github.com/sourcegraph/zoekt/search"
 
+	"github.com/mad01/code-search-local/v2/internal/repo/finder"
+	"github.com/mad01/code-search-local/v2/internal/symbols"
 	"github.com/mad01/thismoon/kit/cslignore"
-	"github.com/mad01/thismoon/services/csl/internal/repo/finder"
-	"github.com/mad01/thismoon/services/csl/internal/symbols"
 )
 
 // IndexRepo indexes a single repo's working tree into the zoekt index directory.

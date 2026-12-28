@@ -8,8 +8,8 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/mad01/thismoon/services/csl/internal/indexbuild/indexbuildtest"
-	"github.com/mad01/thismoon/services/csl/internal/syncer"
+	"github.com/mad01/code-search-local/v2/internal/indexbuild/indexbuildtest"
+	"github.com/mad01/code-search-local/v2/internal/syncer"
 )
 
 // fleetCount runs csl count for fleetMarker with the flags as set and

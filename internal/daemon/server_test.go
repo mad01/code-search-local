@@ -12,9 +12,9 @@ import (
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/credentials/insecure"
 
-	pb "github.com/mad01/thismoon/services/csl/internal/daemon/proto"
-	"github.com/mad01/thismoon/services/csl/internal/repo/finder"
-	"github.com/mad01/thismoon/services/csl/internal/search"
+	pb "github.com/mad01/code-search-local/v2/internal/daemon/proto"
+	"github.com/mad01/code-search-local/v2/internal/repo/finder"
+	"github.com/mad01/code-search-local/v2/internal/search"
 )
 
 // setupTestRepo creates a temp directory with known files and returns the path.

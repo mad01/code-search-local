@@ -8,14 +8,14 @@ import (
 
 // shellPackages are what an importer of the engine must not pull in: csl's
 // search server, semantic search and the shells around them, and the CLI
-// library (docs/adr/0064). Each also covers the packages under it.
+// library (docs/adr/0004). Each also covers the packages under it.
 var shellPackages = []string{
-	"github.com/mad01/thismoon/services/csl/internal/daemon",
-	"github.com/mad01/thismoon/services/csl/internal/semantic",
-	"github.com/mad01/thismoon/services/csl/internal/lexical",
-	"github.com/mad01/thismoon/services/csl/internal/cli",
-	"github.com/mad01/thismoon/services/csl/internal/mcpserver",
-	"github.com/mad01/thismoon/services/csl/internal/web",
+	"github.com/mad01/code-search-local/v2/internal/daemon",
+	"github.com/mad01/code-search-local/v2/internal/semantic",
+	"github.com/mad01/code-search-local/v2/internal/lexical",
+	"github.com/mad01/code-search-local/v2/internal/cli",
+	"github.com/mad01/code-search-local/v2/internal/mcpserver",
+	"github.com/mad01/code-search-local/v2/internal/web",
 	"github.com/spf13/cobra",
 }
 

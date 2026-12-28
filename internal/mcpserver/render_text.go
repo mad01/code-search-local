@@ -6,10 +6,10 @@ import (
 	"regexp"
 	"strings"
 
+	"github.com/mad01/code-search-local/v2/internal/lexical"
+	"github.com/mad01/code-search-local/v2/internal/search"
 	"github.com/mad01/thismoon/kit/cslask"
 	"github.com/mad01/thismoon/kit/doctor"
-	"github.com/mad01/thismoon/services/csl/internal/lexical"
-	"github.com/mad01/thismoon/services/csl/internal/search"
 )
 
 // Text renderers for the tools whose output has a shape worth more than a
@@ -291,7 +291,7 @@ func readTruncatedNote(out readOutput) string {
 // both are escaped and anchored at both ends: unanchored, the path also
 // matches a same-named file deeper in the tree and the repo every repo its
 // name prefixes. belt's large-read guard and read-size hint build the same
-// call (Located.AskCall in tools/belt/internal/cslindex).
+// call (Located.AskCall in belt's internal/cslindex).
 func askFileCall(out readOutput, maxLines int) string {
 	query := "f:" + zoektTerm("^"+regexp.QuoteMeta(path.Clean(out.Path))+"$")
 	call := fmt.Sprintf(
@@ -307,7 +307,7 @@ func askFileCall(out readOutput, maxLines int) string {
 // zoektTerm quotes a query term holding a space, tab or double quote, or
 // starting with a dash, so zoekt reads it as one term rather than splitting
 // it or taking it as a negation. It is belt's rule (zoektTerm in
-// tools/belt/internal/hint/prefercsl.go).
+// belt's internal/hint/prefercsl.go).
 func zoektTerm(re string) string {
 	if !strings.ContainsAny(re, " \t\"") && !strings.HasPrefix(re, "-") {
 		return re

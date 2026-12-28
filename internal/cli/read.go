@@ -9,10 +9,10 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/mad01/thismoon/services/csl/internal/linerange"
-	"github.com/mad01/thismoon/services/csl/internal/repo/config"
-	"github.com/mad01/thismoon/services/csl/internal/repo/finder"
-	"github.com/mad01/thismoon/services/csl/internal/repo/repopath"
+	"github.com/mad01/code-search-local/v2/internal/linerange"
+	"github.com/mad01/code-search-local/v2/internal/repo/config"
+	"github.com/mad01/code-search-local/v2/internal/repo/finder"
+	"github.com/mad01/code-search-local/v2/internal/repo/repopath"
 )
 
 var (
@@ -39,7 +39,7 @@ selects only its repo reads from the worktree too, and a stderr line says
 so; --no-worktree reads the main checkout.
 
 Examples:
-  csl read internal/cli/root.go --repo mad01/thismoon
+  csl read internal/cli/root.go --repo mad01/code-search-local
   csl read main.go --repo mad01/thismoon --start-line 10 --end-line 30
   csl read README.md --repo mad01/thismoon --json
   csl read README.md --worktree ~/.worktrees/thismoon/my-branch

@@ -7,9 +7,9 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/mad01/thismoon/services/csl/internal/docscope"
-	"github.com/mad01/thismoon/services/csl/internal/lexical/lexicaltest"
-	"github.com/mad01/thismoon/services/csl/internal/search"
+	"github.com/mad01/code-search-local/v2/internal/docscope"
+	"github.com/mad01/code-search-local/v2/internal/lexical/lexicaltest"
+	"github.com/mad01/code-search-local/v2/internal/search"
 )
 
 // TestDocsScopeQueryMatchesDocsFiles pins that a lexical search kept to

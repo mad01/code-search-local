@@ -1,5 +1,27 @@
+# Compiled binary (installed into ~/code/bin by `make install`).
 /csl
+# `go build ./evals/...` from the repo root writes the eval binary here.
+/ask
+
+# release job scratch: the tarball and the MCP bundle
 /dist/
+/mcpb/
+
+# local index and eval output
+/search-index/
+/semantic-index/
+/docs-index/
+/worktree-index/
+/evals/ask/runs/
+
+# test binaries and profiles
 *.test
 *.out
+
+# editor / OS noise
 .DS_Store
+*.swp
+
+# local env
+.envrc
+.env

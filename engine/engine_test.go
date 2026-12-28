@@ -16,7 +16,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/mad01/thismoon/services/csl/engine"
+	"github.com/mad01/code-search-local/v2/engine"
 )
 
 // gitEnv keeps the fixtures' git off the user's own git config, which can

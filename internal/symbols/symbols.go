@@ -12,7 +12,7 @@ import (
 
 	sitter "github.com/smacker/go-tree-sitter"
 
-	"github.com/mad01/thismoon/services/csl/internal/grammar"
+	"github.com/mad01/code-search-local/v2/internal/grammar"
 )
 
 // Symbol is one definition: the byte range of its name in the file, its kind

@@ -4,7 +4,7 @@ import (
 	"crypto/sha256"
 	"encoding/hex"
 
-	"github.com/mad01/thismoon/services/csl/internal/ask"
+	"github.com/mad01/code-search-local/v2/internal/ask"
 )
 
 // promptHash ties a run to the worker instructions that produced it. The

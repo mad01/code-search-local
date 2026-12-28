@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/mad01/thismoon/services/csl/internal/repo/catalogspec"
+	"github.com/mad01/code-search-local/v2/internal/repo/catalogspec"
 )
 
 func TestNormalizeQuery(t *testing.T) {

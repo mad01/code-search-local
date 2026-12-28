@@ -8,7 +8,7 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"github.com/mad01/thismoon/services/csl/internal/refresh"
+	"github.com/mad01/code-search-local/v2/internal/refresh"
 )
 
 // countingRefresher counts Kick calls; a guard test reads the count from

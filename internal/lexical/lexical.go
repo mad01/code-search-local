@@ -12,8 +12,8 @@ import (
 	"context"
 	"errors"
 
-	"github.com/mad01/thismoon/services/csl/internal/daemon"
-	"github.com/mad01/thismoon/services/csl/internal/search"
+	"github.com/mad01/code-search-local/v2/internal/daemon"
+	"github.com/mad01/code-search-local/v2/internal/search"
 )
 
 // RepoFilter prepends (?i) to a zoekt repo: filter so the lexical backend

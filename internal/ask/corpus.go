@@ -7,8 +7,8 @@ import (
 	"io/fs"
 	"os"
 
+	"github.com/mad01/code-search-local/v2/internal/repo/repopath"
 	"github.com/mad01/thismoon/kit/cslask"
-	"github.com/mad01/thismoon/services/csl/internal/repo/repopath"
 )
 
 // The corpus caps: what a call gets when it names none, and the most it may

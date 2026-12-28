@@ -5,14 +5,13 @@
   "description": "Code search over your local git checkouts on a zoekt index. macOS on Apple Silicon only.",
   "version": "0.0.0",
   "repository": {
-    "url": "https://github.com/mad01/thismoon",
-    "source": "github",
-    "subfolder": "services/csl"
+    "url": "https://github.com/mad01/code-search-local",
+    "source": "github"
   },
   "packages": [
     {
       "registryType": "mcpb",
-      "identifier": "https://github.com/mad01/thismoon/releases/download/mcpb-csl-0.0.0/csl_v0.0.0_darwin_arm64.mcpb",
+      "identifier": "https://github.com/mad01/code-search-local/releases/download/mcpb-csl-0.0.0/csl_v0.0.0_darwin_arm64.mcpb",
       "version": "0.0.0",
       "fileSha256": "0000000000000000000000000000000000000000000000000000000000000000",
       "transport": {

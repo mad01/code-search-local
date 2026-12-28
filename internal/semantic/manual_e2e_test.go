@@ -7,11 +7,11 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/mad01/thismoon/services/csl/internal/repo/finder"
+	"github.com/mad01/code-search-local/v2/internal/repo/finder"
 )
 
 // TestManualE2E exercises the full real stack (chunk, embed via Ollama, store,
-// search, expand) against the thismoon repo itself. Guarded so `go test ./...`
+// search, expand) against this repo itself. Guarded so `go test ./...`
 // stays hermetic; run with CSL_MANUAL_E2E=1 and the default model pulled
 // (ollama pull qwen3-embedding:0.6b).
 func TestManualE2E(t *testing.T) {
@@ -34,7 +34,7 @@ func TestManualE2E(t *testing.T) {
 	}
 	defer func() { _ = emb.Unload(context.Background()) }()
 
-	repo := finder.Repo{Name: "mad01/thismoon", Path: repoRoot}
+	repo := finder.Repo{Name: "mad01/code-search-local", Path: repoRoot}
 	stats, err := IndexRepoSemantic(ctx, idxDir, repo, emb)
 	if err != nil {
 		t.Fatalf("IndexRepoSemantic: %v", err)

@@ -5,10 +5,10 @@ import (
 	"errors"
 	"time"
 
+	"github.com/mad01/code-search-local/v2"
+	pb "github.com/mad01/code-search-local/v2/internal/daemon/proto"
+	"github.com/mad01/code-search-local/v2/internal/search"
 	"github.com/mad01/thismoon/kit/agentdoc"
-	"github.com/mad01/thismoon/services/csl"
-	pb "github.com/mad01/thismoon/services/csl/internal/daemon/proto"
-	"github.com/mad01/thismoon/services/csl/internal/search"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/credentials/insecure"

@@ -11,9 +11,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/mad01/thismoon/services/csl/internal/gitcmd"
-	"github.com/mad01/thismoon/services/csl/internal/gitcmd/gitcmdtest"
-	"github.com/mad01/thismoon/services/csl/internal/repo/finder"
+	"github.com/mad01/code-search-local/v2/internal/gitcmd"
+	"github.com/mad01/code-search-local/v2/internal/gitcmd/gitcmdtest"
+	"github.com/mad01/code-search-local/v2/internal/repo/finder"
 )
 
 // behindURL is the origin URL of the clones these tests pull; the clone's

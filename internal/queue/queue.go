@@ -13,7 +13,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/mad01/thismoon/services/csl"
+	"github.com/mad01/code-search-local/v2"
 )
 
 const fileName = "reindex.queue"

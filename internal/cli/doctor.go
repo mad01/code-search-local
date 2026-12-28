@@ -3,10 +3,10 @@ package cli
 import (
 	"context"
 
+	"github.com/mad01/code-search-local/v2"
+	"github.com/mad01/code-search-local/v2/internal/selfcheck"
 	"github.com/mad01/thismoon/kit/agentdoc/agentcli"
 	"github.com/mad01/thismoon/kit/doctor"
-	"github.com/mad01/thismoon/services/csl"
-	"github.com/mad01/thismoon/services/csl/internal/selfcheck"
 )
 
 var doctorRepairFlag bool

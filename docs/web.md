@@ -154,18 +154,18 @@ curl 'http://localhost:7424/api/search?q=func%20Walk&mode=files'
   "truncated": false,
   "repos": [
     {
-      "repo": "mad01/thismoon",
+      "repo": "mad01/code-search-local",
       "host": "github.com",
       "files": [
         {
           "file": "internal/repo/finder/walker.go",
-          "fileURL": "https://github.com/mad01/thismoon/blob/HEAD/internal/repo/finder/walker.go",
+          "fileURL": "https://github.com/mad01/code-search-local/blob/HEAD/internal/repo/finder/walker.go",
           "matches": [
             {
               "line": 18,
               "column": 6,
               "text": "func Walk(dirs []string) ([]Repo, error) {",
-              "remoteURL": "https://github.com/mad01/thismoon/blob/HEAD/internal/repo/finder/walker.go#L18"
+              "remoteURL": "https://github.com/mad01/code-search-local/blob/HEAD/internal/repo/finder/walker.go#L18"
             }
           ]
         }
@@ -198,7 +198,7 @@ curl 'http://localhost:7424/api/semantic_search?q=retry%20a%20failed%20request&k
   "query": "retry a failed request",
   "hits": [
     {
-      "repo": "mad01/thismoon",
+      "repo": "mad01/code-search-local",
       "path": "internal/queue/queue.go",
       "lang": "go",
       "kind": "function",
@@ -206,7 +206,7 @@ curl 'http://localhost:7424/api/semantic_search?q=retry%20a%20failed%20request&k
       "end_line": 121,
       "score": 0.742,
       "snippet": "func (q *Queue) reindexWithRetry(...) { ... }",
-      "fileURL": "https://github.com/mad01/thismoon/blob/HEAD/internal/queue/queue.go#L88"
+      "fileURL": "https://github.com/mad01/code-search-local/blob/HEAD/internal/queue/queue.go#L88"
     }
   ]
 }
@@ -222,7 +222,7 @@ curl 'http://localhost:7424/api/semantic_search?q=retry%20a%20failed%20request&k
 | `end` | `0` | Last line, 1-based (0 = end of file). |
 
 ```sh
-curl 'http://localhost:7424/api/read?repo=thismoon&file=internal/cli/root.go&start=1&end=20'
+curl 'http://localhost:7424/api/read?repo=code-search-local&file=internal/cli/root.go&start=1&end=20'
 ```
 
 Besides `repo`, `path`, and `lines`, the response carries `localPath` (absolute

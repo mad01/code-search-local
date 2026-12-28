@@ -10,7 +10,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/mad01/thismoon/services/csl"
+	"github.com/mad01/code-search-local/v2"
 )
 
 // worktreeIndexDirName is the directory inside csl's state directory that

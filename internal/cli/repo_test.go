@@ -9,11 +9,11 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/mad01/code-search-local/v2/internal/picker"
+	"github.com/mad01/code-search-local/v2/internal/repo/catalogspec"
+	"github.com/mad01/code-search-local/v2/internal/repo/config/configtest"
+	"github.com/mad01/code-search-local/v2/internal/repo/finder"
 	"github.com/mad01/thismoon/kit/cobratest"
-	"github.com/mad01/thismoon/services/csl/internal/picker"
-	"github.com/mad01/thismoon/services/csl/internal/repo/catalogspec"
-	"github.com/mad01/thismoon/services/csl/internal/repo/config/configtest"
-	"github.com/mad01/thismoon/services/csl/internal/repo/finder"
 )
 
 // setupTestConfig writes config.yaml into a fake HOME and points csl at it.

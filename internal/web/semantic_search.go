@@ -5,9 +5,9 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/mad01/thismoon/services/csl/internal/daemon"
-	pb "github.com/mad01/thismoon/services/csl/internal/daemon/proto"
-	"github.com/mad01/thismoon/services/csl/internal/semantic"
+	"github.com/mad01/code-search-local/v2/internal/daemon"
+	pb "github.com/mad01/code-search-local/v2/internal/daemon/proto"
+	"github.com/mad01/code-search-local/v2/internal/semantic"
 )
 
 // defaultSemanticK is the result count used when the request omits k.
@@ -64,7 +64,7 @@ func (s *Service) SemanticSearch(ctx context.Context, req SemanticRequest) (Sema
 	filter := semanticFilter(req.Repo, req.Lang)
 
 	// Daemon-first, ensured via the lexical index dir like the lexical path
-	// (docs/adr/0053).
+	// (docs/adr/0003).
 	if err := daemon.EnsureDaemon(s.indexDir, s.socketPath); err == nil {
 		res, fallback, derr := s.semanticViaDaemon(req, k, filter)
 		if derr == nil {

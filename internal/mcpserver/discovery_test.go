@@ -5,9 +5,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/mad01/thismoon/services/csl/internal/indexbuild/indexbuildtest"
-	"github.com/mad01/thismoon/services/csl/internal/repo/config"
-	"github.com/mad01/thismoon/services/csl/internal/worktree/worktreetest"
+	"github.com/mad01/code-search-local/v2/internal/indexbuild/indexbuildtest"
+	"github.com/mad01/code-search-local/v2/internal/repo/config"
+	"github.com/mad01/code-search-local/v2/internal/worktree/worktreetest"
 )
 
 // TestDiscoveryCache_ReusesOneWalkForTheTTL: calls within discoveryTTL of a

@@ -11,10 +11,10 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/mad01/thismoon/services/csl/internal/ask"
-	"github.com/mad01/thismoon/services/csl/internal/lexical"
-	"github.com/mad01/thismoon/services/csl/internal/mcpserver"
-	"github.com/mad01/thismoon/services/csl/internal/repo/config"
+	"github.com/mad01/code-search-local/v2/internal/ask"
+	"github.com/mad01/code-search-local/v2/internal/lexical"
+	"github.com/mad01/code-search-local/v2/internal/mcpserver"
+	"github.com/mad01/code-search-local/v2/internal/repo/config"
 )
 
 var (
@@ -73,9 +73,9 @@ else the claude CLI on PATH, else OpenRouter when OPENROUTER_API_KEY is set.
 'csl doctor' shows which one resolves (ask-backend).
 
 Examples:
-  csl ask "which flags does csl search accept" -q 'sym:searchCmd' --repo thismoon
+  csl ask "which flags does csl search accept" -q 'sym:searchCmd' --repo code-search-local
   csl ask "how does each service set its port" -q 'ResolvedPort' -q 'DefaultPort' --per-repo
-  csl ask "what does this file do" -q 'f:^services/csl/internal/cli/search\.go$' --repo '^mad01/thismoon$'
+  csl ask "what does this file do" -q 'f:^internal/cli/search\.go$' --repo '^mad01/code-search-local$'
   csl search 'retry' --file '\.go$' --limit 5000 | csl ask "how is backoff computed" --files-from -`,
 		mcpserver.AskMinLines),
 	Args: cobra.ExactArgs(1),

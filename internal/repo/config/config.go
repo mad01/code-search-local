@@ -12,11 +12,11 @@ import (
 
 	"gopkg.in/yaml.v3"
 
+	"github.com/mad01/code-search-local/v2"
+	"github.com/mad01/code-search-local/v2/internal/repo/finder"
 	"github.com/mad01/thismoon/kit/confdir"
 	"github.com/mad01/thismoon/kit/envdefault"
 	"github.com/mad01/thismoon/kit/repofind"
-	"github.com/mad01/thismoon/services/csl"
-	"github.com/mad01/thismoon/services/csl/internal/repo/finder"
 )
 
 const configFileName = "config.yaml"
@@ -533,7 +533,7 @@ func Path() (string, error) {
 //
 // A file that exists but cannot be read or parsed is still an error. That is
 // a machine someone configured, and quietly running on defaults there would
-// hide the mistake (docs/adr/0011).
+// hide the mistake (thismoon ADR-0011).
 func Load() (*Config, error) {
 	path, err := Path()
 	if err != nil {
@@ -568,7 +568,7 @@ func loadFrom(path string) (*Config, error) {
 	// Expand tildes once, here at the boundary, so everything downstream
 	// works with real paths. An unresolvable home is an error rather than a
 	// path relative to whatever directory csl happened to start in
-	// (docs/adr/0011).
+	// (thismoon ADR-0011).
 	if err := expandAll(cfg.Dirs); err != nil {
 		return nil, fmt.Errorf("parsing %s: %w", path, err)
 	}

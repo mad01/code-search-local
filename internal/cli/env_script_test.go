@@ -1,7 +1,6 @@
 package cli
 
 import (
-	"path/filepath"
 	"regexp"
 	"slices"
 	"strings"
@@ -21,7 +20,7 @@ var envCall = regexp.MustCompile(`(?m)^export_provider_env ([A-Z_ ]+)$`)
 // exactly the variables kit/llm reads, or a csl_ask call from an MCP client
 // finds no backend that a shell finds.
 func TestEnvScriptPullsProviderEnv(t *testing.T) {
-	script := readRepoFile(t, filepath.Join("recipes", "csl", "csl-env.sh"))
+	script := readRecipeFile(t, "csl-env.sh")
 	m := envCall.FindStringSubmatch(script)
 	if m == nil {
 		t.Fatal("csl-env.sh has no `export_provider_env NAME...` line naming the variables")
@@ -45,10 +44,7 @@ func TestRecipeKeepsEnvScriptExecutable(t *testing.T) {
 			} `toml:"builds"`
 		} `toml:"hooks"`
 	}
-	if _, err := toml.Decode(
-		readRepoFile(t, filepath.Join("recipes", "csl", "recipe.toml")),
-		&recipe,
-	); err != nil {
+	if _, err := toml.Decode(readRecipeFile(t, "recipe.toml"), &recipe); err != nil {
 		t.Fatalf("decode recipe.toml: %v", err)
 	}
 	item, ok := recipe.Hooks.Builds["csl_chmod_scripts"]

@@ -8,8 +8,8 @@ spec:
   type: cli
   lifecycle: production
   owner: mad01
-  system: thismoon
-  # csl-web stays outside srt (docs/adr/0006, 2026-10-25 amendment).
+  system: code-search-local
+  # csl-web stays outside srt: thismoon ADR-0006, 2026-10-25 amendment.
   access:
     sandbox: none
     reason: >-

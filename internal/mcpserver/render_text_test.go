@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/mad01/thismoon/services/csl/internal/lexical"
+	"github.com/mad01/code-search-local/v2/internal/lexical"
 )
 
 // wantLines compares a rendered string against the expected lines and checks
@@ -344,12 +344,12 @@ func TestReadTruncatedNote(t *testing.T) {
 	}{
 		{
 			name:  "within the default",
-			repo:  "mad01/thismoon",
-			path:  "services/csl/internal/mcpserver/render_text.go",
+			repo:  "mad01/code-search-local",
+			path:  "internal/mcpserver/render_text.go",
 			total: 843,
 			want: paging + `, or ask csl_ask(question: "<what you need from it>", ` +
-				`queries: ["f:^services/csl/internal/mcpserver/render_text\\.go$"], ` +
-				`repo: "^mad01/thismoon$") when you only need an answer`,
+				`queries: ["f:^internal/mcpserver/render_text\\.go$"], ` +
+				`repo: "^mad01/code-search-local$") when you only need an answer`,
 		},
 		{
 			name:  "past the default raises max_lines",

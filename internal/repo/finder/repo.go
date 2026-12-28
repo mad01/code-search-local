@@ -1,6 +1,6 @@
 package finder
 
-import "github.com/mad01/thismoon/services/csl/internal/repo/catalogspec"
+import "github.com/mad01/code-search-local/v2/internal/repo/catalogspec"
 
 // Repo represents a discovered git repository.
 type Repo struct {

@@ -9,9 +9,9 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/mad01/thismoon/services/csl/internal/outline"
-	"github.com/mad01/thismoon/services/csl/internal/repo/config"
-	"github.com/mad01/thismoon/services/csl/internal/repo/finder"
+	"github.com/mad01/code-search-local/v2/internal/outline"
+	"github.com/mad01/code-search-local/v2/internal/repo/config"
+	"github.com/mad01/code-search-local/v2/internal/repo/finder"
 )
 
 var (
@@ -55,12 +55,12 @@ worktree too, and a stderr line says so; --no-worktree outlines the main
 checkout.
 
 Examples:
-  csl outline thismoon
-  csl outline thismoon services/csl/internal
-  csl outline thismoon --kinds struct,interface --limit 20
-  csl outline thismoon docs --kinds section
-  csl outline thismoon services/csl --json
-  csl outline --worktree ~/.worktrees/thismoon/my-branch services/csl`,
+  csl outline code-search-local
+  csl outline code-search-local internal/search
+  csl outline code-search-local --kinds struct,interface --limit 20
+  csl outline code-search-local docs --kinds section
+  csl outline code-search-local engine --json
+  csl outline --worktree ~/.worktrees/code-search-local/my-branch internal`,
 	Args: cobra.RangeArgs(0, 2),
 	RunE: runOutline,
 }

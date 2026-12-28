@@ -27,10 +27,11 @@ import (
 // reports is only a claim; the hash proves the bytes.
 
 const (
-	// DefaultDocsModelSHA256 is the SHA-256 of the GGUF file csl publishes for
-	// DefaultDocsModel (Qwen3-Embedding-0.6B-Q8_0.gguf, a release of this
-	// repo). It never pins on its own: a pin is a literal in config. Status
-	// and doctor use it to say that a pin, or a file seen, is that file.
+	// DefaultDocsModelSHA256 is the SHA-256 of the GGUF file csl was tested
+	// with for DefaultDocsModel (Qwen3-Embedding-0.6B-Q8_0.gguf, a release of
+	// github.com/mad01/thismoon). It never pins on its own: a pin is a literal
+	// in config. Status and doctor use it to say that a pin, or a file seen,
+	// is that file.
 	DefaultDocsModelSHA256 = "06507c7b42688469c4e7298b0a1e16deff06caf291cf0a5b278c308249c3e439"
 
 	// PinStatusTimeout bounds a whole pin check made for a status report,

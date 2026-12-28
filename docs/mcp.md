@@ -84,18 +84,18 @@ At least one field is required; every field that is set must match (AND). A repo
 
 ```json
 // request
-{"name": "thismoon"}
+{"name": "code-search-local"}
 
 // response
 {
   "matches": [{
-    "name": "mad01/thismoon",
-    "path": "/Users/you/code/src/github.com/mad01/thismoon/services/csl",
-    "remote": "git@github.com:mad01/thismoon.git",
+    "name": "mad01/code-search-local",
+    "path": "/Users/you/code/src/github.com/mad01/code-search-local",
+    "remote": "git@github.com:mad01/code-search-local.git",
     "host": "github.com",
     "component": "csl",
     "owner": "mad01",
-    "system": "thismoon"
+    "system": "code-search-local"
   }]
 }
 ```
@@ -167,8 +167,8 @@ The `action` field encodes the decision tree:
 ```json
 {
   "matches": [{
-    "name": "mad01/thismoon",
-    "path": "/Users/you/code/src/github.com/mad01/thismoon/services/csl",
+    "name": "mad01/code-search-local",
+    "path": "/Users/you/code/src/github.com/mad01/code-search-local",
     "branch": "main",
     "dirty": false,
     "modified_files": 0,
@@ -253,8 +253,8 @@ Run `git pull --ff-only` in a named repo, with safety checks for dirty trees and
 
 ```json
 {
-  "name": "mad01/thismoon",
-  "path": "/Users/you/code/src/github.com/mad01/thismoon/services/csl",
+  "name": "mad01/code-search-local",
+  "path": "/Users/you/code/src/github.com/mad01/code-search-local",
   "branch": "main",
   "updated": true,
   "old_head": "a1b2c3d",
@@ -266,8 +266,8 @@ Run `git pull --ff-only` in a named repo, with safety checks for dirty trees and
 
 ```json
 {
-  "name": "mad01/thismoon",
-  "path": "/Users/you/code/src/github.com/mad01/thismoon/services/csl",
+  "name": "mad01/code-search-local",
+  "path": "/Users/you/code/src/github.com/mad01/code-search-local",
   "branch": "main",
   "updated": false,
   "warning": "uncommitted changes (2 modified, 1 untracked) — use force=true to pull anyway"
@@ -303,8 +303,8 @@ Rebuild the zoekt index for a single repo.
 
 ```json
 {
-  "name": "mad01/thismoon",
-  "path": "/Users/you/code/src/github.com/mad01/thismoon/services/csl",
+  "name": "mad01/code-search-local",
+  "path": "/Users/you/code/src/github.com/mad01/code-search-local",
   "reindexed": true,
   "duration": "1.234s"
 }
@@ -340,7 +340,7 @@ Search code across locally checked-out repos using zoekt query syntax.
 {
   "output_mode": "files_with_matches",
   "files": [
-    {"repo": "mad01/thismoon", "path": "internal/mcpserver/server.go"}
+    {"repo": "mad01/code-search-local", "path": "internal/mcpserver/server.go"}
   ],
   "total": 1
 }
@@ -353,7 +353,7 @@ Search code across locally checked-out repos using zoekt query syntax.
   "output_mode": "content",
   "lines": [
     {
-      "repo": "mad01/thismoon",
+      "repo": "mad01/code-search-local",
       "path": "internal/mcpserver/server.go",
       "line": 12,
       "column": 6,
@@ -459,13 +459,13 @@ Run several independent `csl_search` queries in one call and get one entry per q
       "query": "sym:handleSearch",
       "output_mode": "files_with_matches",
       "files": [
-        {"repo": "mad01/thismoon", "path": "services/csl/internal/mcpserver/tools_search.go"}
+        {"repo": "mad01/code-search-local", "path": "internal/mcpserver/tools_search.go"}
       ],
       "total": 1,
       "truncated": false,
       "top_hit": {
-        "repo": "mad01/thismoon",
-        "path": "services/csl/internal/mcpserver/tools_search.go",
+        "repo": "mad01/code-search-local",
+        "path": "internal/mcpserver/tools_search.go",
         "lines": [{"number": 1, "text": "package mcpserver"}],
         "total_lines": 436,
         "truncated": true
@@ -510,8 +510,8 @@ Answer a question over the files up to ten zoekt queries select. A hosted worker
   "model": "claude-haiku-5-5",
   "corpus": {
     "files": [
-      {"repo": "mad01/thismoon", "path": "tools/worklog/internal/cli/cli.go", "lines": 441},
-      {"repo": "mad01/thismoon", "path": "services/csl/internal/cli/search.go", "lines": 494}
+      {"repo": "mad01/worklog", "path": "internal/cli/cli.go", "lines": 441},
+      {"repo": "mad01/code-search-local", "path": "internal/cli/search.go", "lines": 494}
     ],
     "matched": 2,
     "read": 2,
@@ -734,11 +734,11 @@ Read a file from a named local repo by repo name and relative path.
 
 ```json
 // request
-{"repo": "thismoon", "file": "internal/mcpserver/server.go", "start_line": 12, "end_line": 12}
+{"repo": "code-search-local", "file": "internal/mcpserver/server.go", "start_line": 12, "end_line": 12}
 
 // response
 {
-  "repo": "mad01/thismoon",
+  "repo": "mad01/code-search-local",
   "path": "internal/mcpserver/server.go",
   "lines": [
     {"number": 12, "text": "func New(version string) *mcp.Server {"}
@@ -792,7 +792,7 @@ Outline a repo or a directory in it: every definition the tree-sitter extractor 
 | Field | Type | Required | Description |
 |---|---|---|---|
 | `repo` | string | yes | Case-insensitive regex or substring matched against `org/repo`; must resolve to exactly one repo |
-| `path` | string | no | Directory inside the repo whose files contribute definitions, e.g. `services/csl/internal`. Default: the whole repo. References are always counted across the whole repo |
+| `path` | string | no | Directory inside the repo whose files contribute definitions, e.g. `internal/search`. Default: the whole repo. References are always counted across the whole repo |
 | `kinds` | array | no | Keep only these kinds: `interface`, `struct`, `class`, `type`, `typealias`, `enum`, `namespace`, `function`, `method`, `methodSpec`, `const`, `var`, `field`, `enumerator`, `section`. Default: all but `field`, `enumerator`, and `section` |
 | `limit` | int | no | Maximum symbols to return. Default 100, hard cap 500. A cut result's `next_limit` is the value to pass for more |
 | `include_tests` | bool | no | Include test files (`_test.go`, `test_*.py`, `*.test.ts`, `__tests__/`, and the like). Default `false` leaves them out of both the definitions and the reference counts |
@@ -828,10 +828,10 @@ Fields, enumerators, and markdown headings say little about structure and carry 
 
 The walk is the indexer's own (`search.WalkRepo`), so hidden directories outside the allowlist, generated trees, `.cslignore` matches, oversized files, and binaries stay out. The outline reads the working tree directly with no index involved.
 
-Example, `path` = `services/csl/internal/search`, `response_format` = `text`:
+Example, `path` = `internal/search`, `response_format` = `text`:
 
 ```
-mad01/thismoon/services/csl/internal/search/blocks.go
+mad01/code-search-local/internal/search/blocks.go
 105 method Format (BlockLine)  refs=34
 50 function Blocks  refs=13
 97 method String (BlockLine)  refs=8
@@ -841,7 +841,7 @@ mad01/thismoon/services/csl/internal/search/blocks.go
 14 struct FileBlocks  refs=1
 163 method blocks (fileLines)  refs=1
 
-mad01/thismoon/services/csl/internal/search/search.go
+mad01/code-search-local/internal/search/search.go
 ...
 
 86 symbols in 7 files; 975 files scanned
@@ -934,7 +934,7 @@ Precedence: the `response_format` parameter on the call, then `mcp.response_form
 `csl_search` with `output_mode: "content"` and `context_lines: 1`:
 
 ```
-mad01/thismoon/services/csl/internal/cli/mcp.go
+mad01/code-search-local/internal/cli/mcp.go
 24-	cmd := &cobra.Command{
 25:		Use:   "mcp",
 26-		Short: "start the MCP stdio server",
@@ -943,12 +943,12 @@ mad01/thismoon/services/csl/internal/cli/mcp.go
 56:	server := mcpserver.New(buildinfo.Get().Version)
 57-	if err := server.Run(context.Background(), &mcp.StdioTransport{}); err != nil {
 
-mad01/thismoon/services/csl/claude_md_test.go
+mad01/code-search-local/claude_md_test.go
 77-	serverTransport, clientTransport := mcp.NewInMemoryTransports()
 78:	serverSession, err := mcpserver.New("test").Connect(ctx, serverTransport, nil)
 79-	if err != nil {
 
-mad01/thismoon/services/csl/docs/architecture.md
+mad01/code-search-local/docs/architecture.md
 61-1. Claude Code spawns `csl mcp` as a subprocess and sends an `initialize` JSON-RPC message over stdin.
 62:2. `internal/mcpserver.New()` registers fifteen `csl_*` tools against the `modelcontextprotocol/go-sdk` server.
 63-3. A `tools/call` for `csl_search` lands in `handleSearch`, which follows the same daemon-first-then-fallback pattern as the CLI (minus the stderr progress output).
@@ -960,7 +960,7 @@ The last two lines of a `csl_read` with no range on a file of 843 lines:
 
 ```
 500:}
-truncated: read more with start_line/end_line, or ask csl_ask(question: "<what you need from it>", queries: ["f:^services/csl/internal/mcpserver/render_text\\.go$"], repo: "^mad01/thismoon$") when you only need an answer
+truncated: read more with start_line/end_line, or ask csl_ask(question: "<what you need from it>", queries: ["f:^internal/mcpserver/render_text\\.go$"], repo: "^mad01/code-search-local$") when you only need an answer
 ```
 
 `json` is the structured object each tool section above documents, byte for byte what the tools returned before `response_format` existed. Ask for it from a client that parses results.

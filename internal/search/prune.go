@@ -10,7 +10,7 @@ import (
 
 	"github.com/sourcegraph/zoekt/index"
 
-	"github.com/mad01/thismoon/services/csl/internal/repo/finder"
+	"github.com/mad01/code-search-local/v2/internal/repo/finder"
 )
 
 // PruneOrphans removes the index entries of every repo state.json records

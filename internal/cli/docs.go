@@ -5,8 +5,8 @@ import (
 
 	"github.com/spf13/cobra"
 
+	"github.com/mad01/code-search-local/v2"
 	"github.com/mad01/thismoon/kit/agentdoc/agentcli"
-	"github.com/mad01/thismoon/services/csl"
 )
 
 // docsClaudeMDFlag and docsCLIFlag hold --claude-md and --cli on the

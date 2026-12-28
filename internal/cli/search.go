@@ -12,14 +12,14 @@ import (
 	"github.com/alpkeskin/gotoon"
 	"github.com/spf13/cobra"
 
-	"github.com/mad01/thismoon/services/csl/internal/daemon"
-	"github.com/mad01/thismoon/services/csl/internal/indexbuild"
-	"github.com/mad01/thismoon/services/csl/internal/lexical"
-	"github.com/mad01/thismoon/services/csl/internal/repo/config"
-	"github.com/mad01/thismoon/services/csl/internal/repo/finder"
-	"github.com/mad01/thismoon/services/csl/internal/search"
-	"github.com/mad01/thismoon/services/csl/internal/syncer"
-	"github.com/mad01/thismoon/services/csl/internal/worktree"
+	"github.com/mad01/code-search-local/v2/internal/daemon"
+	"github.com/mad01/code-search-local/v2/internal/indexbuild"
+	"github.com/mad01/code-search-local/v2/internal/lexical"
+	"github.com/mad01/code-search-local/v2/internal/repo/config"
+	"github.com/mad01/code-search-local/v2/internal/repo/finder"
+	"github.com/mad01/code-search-local/v2/internal/search"
+	"github.com/mad01/code-search-local/v2/internal/syncer"
+	"github.com/mad01/code-search-local/v2/internal/worktree"
 )
 
 var (
@@ -100,7 +100,7 @@ Linked worktrees:
   alone, from an index of its own that is built or refreshed before the
   search runs; a rebuild reads every file of the worktree. Results name the
   repo org/repo@branch. Inside a worktree, a --repo that selects only its
-  repo ('thismoon$', not 'thismoon' when thismoon-arcade exists) searches
+  repo ('shop$', not 'shop' when shop-web also exists) searches
   the worktree too, and a stderr line says so; --no-worktree keeps that
   search on the main index.`,
 	Args: cobra.MaximumNArgs(1),

@@ -7,8 +7,8 @@ import (
 	"github.com/google/jsonschema-go/jsonschema"
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 
-	"github.com/mad01/thismoon/services/csl/internal/mcpformat"
-	"github.com/mad01/thismoon/services/csl/internal/repo/config"
+	"github.com/mad01/code-search-local/v2/internal/mcpformat"
+	"github.com/mad01/code-search-local/v2/internal/repo/config"
 )
 
 // formatParam is embedded in every tool input so each csl tool accepts a
