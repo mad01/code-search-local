@@ -1,6 +1,6 @@
 {
   "name": "code-search-local",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Code search over your local git checkouts on a zoekt index. Registers the csl MCP server; the csl binary must be installed and on PATH.",
   "author": {
     "name": "mad01",

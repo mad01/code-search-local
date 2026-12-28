@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.1.0](https://github.com/mad01/code-search-local/compare/v2.0.0...v2.1.0) (2026-12-28)
+
+
+### Features
+
+* build, test and release from this repo ([#1](https://github.com/mad01/code-search-local/issues/1)) ([f8679b5](https://github.com/mad01/code-search-local/commit/f8679b5ab7daf653d28df44b294146614f949ea6))
+
 ## [2.0.0](https://github.com/mad01/thismoon/compare/csl/v1.1.0...csl/v2.0.0) (2026-12-19)
 
 
