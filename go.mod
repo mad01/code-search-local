@@ -9,7 +9,7 @@ require (
 	github.com/google/jsonschema-go v0.4.4
 	github.com/ktr0731/go-fuzzyfinder v0.9.0
 	github.com/mad01/thismoon v0.0.0-20261224095952-3b4cc9a35917
-	github.com/mattn/go-runewidth v0.0.33
+	github.com/mattn/go-runewidth v0.0.34
 	github.com/modelcontextprotocol/go-sdk v1.9.1
 	github.com/smacker/go-tree-sitter v0.0.0-20240827094217-dd81d9e9be82
 	github.com/sourcegraph/zoekt v0.0.0-20261211025200-273b279f1963
