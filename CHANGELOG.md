@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.1.2](https://github.com/mad01/code-search-local/compare/v2.1.1...v2.1.2) (2026-12-28)
+
+
+### Bug Fixes
+
+* **deps:** bump github.com/mad01/thismoon ([#9](https://github.com/mad01/code-search-local/issues/9)) ([3a0c082](https://github.com/mad01/code-search-local/commit/3a0c0828067a77814ea8b47544d593d2e55763eb))
+
 ## [2.1.1](https://github.com/mad01/code-search-local/compare/v2.1.0...v2.1.1) (2026-12-28)
 
 
