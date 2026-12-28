@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/mad01/thismoon/services/csl/internal/worktree/worktreetest"
+	"github.com/mad01/code-search-local/v2/internal/worktree/worktreetest"
 )
 
 // missingObject is an object ID no test repo holds.

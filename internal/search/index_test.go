@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/mad01/thismoon/services/csl/internal/repo/finder"
+	"github.com/mad01/code-search-local/v2/internal/repo/finder"
 )
 
 // gitAvailable skips the test when git is not on PATH.

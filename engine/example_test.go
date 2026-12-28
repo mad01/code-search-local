@@ -7,7 +7,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/mad01/thismoon/services/csl/engine"
+	"github.com/mad01/code-search-local/v2/engine"
 )
 
 // Example indexes one checkout and searches it. The checkout and the index

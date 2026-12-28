@@ -10,10 +10,10 @@ import (
 	"sync/atomic"
 	"testing"
 
+	"github.com/mad01/code-search-local/v2/internal/ask"
+	"github.com/mad01/code-search-local/v2/internal/repo/config/configtest"
+	"github.com/mad01/code-search-local/v2/internal/search"
 	"github.com/mad01/thismoon/kit/llm"
-	"github.com/mad01/thismoon/services/csl/internal/ask"
-	"github.com/mad01/thismoon/services/csl/internal/repo/config/configtest"
-	"github.com/mad01/thismoon/services/csl/internal/search"
 )
 
 func TestCheckAskRequest(t *testing.T) {

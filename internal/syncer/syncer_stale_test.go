@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/mad01/thismoon/services/csl/internal/repo/finder"
-	"github.com/mad01/thismoon/services/csl/internal/search"
+	"github.com/mad01/code-search-local/v2/internal/repo/finder"
+	"github.com/mad01/code-search-local/v2/internal/search"
 )
 
 // withLocalRemote points origin at a bare clone of the repo and tracks its

@@ -1,25 +1,27 @@
 BIN      ?= csl
 PREFIX   ?= $(HOME)/code/bin
 DEST     := $(PREFIX)/$(BIN)
-CMD_PATH := ./cmd/csl
 
-COMPONENT := csl
-include ../../buildinfo.mk
+include buildinfo.mk
 
-.PHONY: build test install resign clean fmt lint
+# Shell tests for the recipe helpers, such as recipes/lib/provider-env-test.sh.
+RECIPE_TESTS := $(wildcard recipes/*/*-test.sh)
 
+.PHONY: build install resign clean test test-recipes tidy fmt lint
+
+# csl needs cgo: the tree-sitter grammars compile as C. cgo is on by default
+# in a native build, so nothing sets it here; a cross build has to.
 build:
-	@go build -ldflags "$(BUILDINFO_LDFLAGS)" -o $(BIN) $(CMD_PATH)
-
-test:
-	@go test -timeout 120s ./...
+	go build -ldflags "$(BUILDINFO_LDFLAGS)" -o $(BIN) ./cmd/csl
 
 install: build
-	@mkdir -p $(PREFIX)
-	@cp $(BIN) $(DEST)
-	@$(MAKE) resign BIN=$(DEST)
-	@echo "installed $(BIN) to $(DEST)"
+	mkdir -p $(PREFIX)
+	cp $(BIN) $(DEST)
+	$(MAKE) resign BIN=$(DEST)
 
+# Strip com.apple.provenance xattr and re-apply adhoc signature.
+# macOS 15+ taskgated kills adhoc-signed binaries whose provenance xattr
+# no longer matches the on-disk signature.
 resign:
 	@if [ "$$(uname)" = "Darwin" ]; then \
 		xattr -dr com.apple.provenance $(BIN) 2>/dev/null || true; \
@@ -30,11 +32,20 @@ resign:
 		fi; \
 	fi
 
-clean:
-	@rm -f $(BIN)
+test: test-recipes
+	go test -timeout 120s ./...
+
+test-recipes:
+	@for t in $(RECIPE_TESTS); do bash "$$t" || exit 1; done
+
+tidy:
+	go mod tidy
 
 fmt:
-	@golines -m 100 --base-formatter=gofumpt --no-reformat-tags -w .
+	golines -m 100 --base-formatter=gofumpt --no-reformat-tags -w .
 
 lint:
-	@golangci-lint run ./...
+	golangci-lint run ./...
+
+clean:
+	rm -f $(BIN)

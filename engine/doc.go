@@ -27,5 +27,5 @@
 //
 // This is csl's one public package. Its exported signatures are
 // additive-only and use only its own types, never an internal or a zoekt
-// one (docs/adr/0064).
+// one (docs/adr/0004).
 package engine

@@ -64,7 +64,7 @@ func TestShellInitRejectsUnknownShell(t *testing.T) {
 // machine gets `repo` and `repo-sync` from recipes/csl/recipe.toml, a
 // standalone install gets them from this command. The bodies must be the same.
 func TestShellInitMatchesRecipe(t *testing.T) {
-	recipe := readRepoFile(t, filepath.Join("recipes", "csl", "recipe.toml"))
+	recipe := readRecipeFile(t, "recipe.toml")
 	out, err := runCLI(t, "shell-init", "zsh")
 	if err != nil {
 		t.Fatalf("shell-init zsh: %v", err)
@@ -101,9 +101,19 @@ func recipeFunctionBody(t *testing.T, recipe, name string) string {
 	return fn.Body
 }
 
-// readRepoFile reads a path relative to the module root, found by walking up
-// from the package directory to the directory holding go.mod.
-func readRepoFile(t *testing.T, rel string) string {
+// readRecipeFile reads a file of the csl recipe in recipes/csl.
+func readRecipeFile(t *testing.T, name string) string {
+	t.Helper()
+
+	b, err := os.ReadFile(filepath.Join(moduleRoot(t), "recipes", "csl", name))
+	if err != nil {
+		t.Fatalf("read recipe file: %v", err)
+	}
+	return string(b)
+}
+
+// moduleRoot walks up from the package directory to the one holding go.mod.
+func moduleRoot(t *testing.T) string {
 	t.Helper()
 
 	dir, err := os.Getwd()
@@ -112,7 +122,7 @@ func readRepoFile(t *testing.T, rel string) string {
 	}
 	for {
 		if _, err := os.Stat(filepath.Join(dir, "go.mod")); err == nil {
-			break
+			return dir
 		}
 		parent := filepath.Dir(dir)
 		if parent == dir {
@@ -120,10 +130,4 @@ func readRepoFile(t *testing.T, rel string) string {
 		}
 		dir = parent
 	}
-
-	b, err := os.ReadFile(filepath.Join(dir, rel))
-	if err != nil {
-		t.Fatalf("read %s: %v", rel, err)
-	}
-	return string(b)
 }

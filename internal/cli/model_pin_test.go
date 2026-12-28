@@ -9,10 +9,10 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/mad01/code-search-local/v2/internal/lexical/lexicaltest"
+	"github.com/mad01/code-search-local/v2/internal/semantic"
+	"github.com/mad01/code-search-local/v2/internal/semantic/pintest"
 	"github.com/mad01/thismoon/kit/progstatus"
-	"github.com/mad01/thismoon/services/csl/internal/lexical/lexicaltest"
-	"github.com/mad01/thismoon/services/csl/internal/semantic"
-	"github.com/mad01/thismoon/services/csl/internal/semantic/pintest"
 )
 
 // wrongPin is a well-formed SHA-256 the stand-in's file never hashes to.

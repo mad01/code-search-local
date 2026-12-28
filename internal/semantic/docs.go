@@ -12,11 +12,11 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/mad01/thismoon/services/csl"
-	"github.com/mad01/thismoon/services/csl/internal/docscope"
-	"github.com/mad01/thismoon/services/csl/internal/grammar"
-	"github.com/mad01/thismoon/services/csl/internal/repo/config"
-	"github.com/mad01/thismoon/services/csl/internal/repo/finder"
+	"github.com/mad01/code-search-local/v2"
+	"github.com/mad01/code-search-local/v2/internal/docscope"
+	"github.com/mad01/code-search-local/v2/internal/grammar"
+	"github.com/mad01/code-search-local/v2/internal/repo/config"
+	"github.com/mad01/code-search-local/v2/internal/repo/finder"
 )
 
 // docsIndexDirName is the docs index's directory inside csl's state

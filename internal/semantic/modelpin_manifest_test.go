@@ -11,7 +11,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/mad01/thismoon/services/csl/internal/semantic/pintest"
+	"github.com/mad01/code-search-local/v2/internal/semantic/pintest"
 )
 
 // The layer types the manifest tests put next to a model layer.

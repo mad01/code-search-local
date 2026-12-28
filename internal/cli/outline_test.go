@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/mad01/thismoon/services/csl/internal/outline"
+	"github.com/mad01/code-search-local/v2/internal/outline"
 )
 
 // setupOutlineRepo lays out one git repo where a.go defines Foo and NewFoo,

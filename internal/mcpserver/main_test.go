@@ -3,7 +3,7 @@ package mcpserver
 import (
 	"testing"
 
-	"github.com/mad01/thismoon/services/csl/internal/sealtest"
+	"github.com/mad01/code-search-local/v2/internal/sealtest"
 )
 
 // TestMain runs the package's tests with HOME and the XDG roots in a temp

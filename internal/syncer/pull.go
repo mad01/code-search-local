@@ -14,9 +14,9 @@ import (
 
 	"golang.org/x/sync/semaphore"
 
-	"github.com/mad01/thismoon/services/csl/internal/gitcmd"
-	"github.com/mad01/thismoon/services/csl/internal/repo/finder"
-	"github.com/mad01/thismoon/services/csl/internal/search"
+	"github.com/mad01/code-search-local/v2/internal/gitcmd"
+	"github.com/mad01/code-search-local/v2/internal/repo/finder"
+	"github.com/mad01/code-search-local/v2/internal/search"
 )
 
 // Retry tuning for transient `git pull` failures. Running many pulls in

@@ -6,7 +6,7 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/mad01/thismoon/services/csl/internal/worktree/worktreetest"
+	"github.com/mad01/code-search-local/v2/internal/worktree/worktreetest"
 )
 
 // TestIsLinkedWorktree: only a .git pointer whose git dir carries a

@@ -13,8 +13,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/mad01/thismoon/services/csl/internal/repo/config"
-	"github.com/mad01/thismoon/services/csl/internal/repo/finder"
+	"github.com/mad01/code-search-local/v2/internal/repo/config"
+	"github.com/mad01/code-search-local/v2/internal/repo/finder"
 )
 
 // docsRepo writes files into a fresh git repo, stages them so git ls-files

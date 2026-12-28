@@ -100,7 +100,7 @@ The daemon's log writer is [`lumberjack.Logger`](https://pkg.go.dev/gopkg.in/nat
 `<state dir>` is `$XDG_STATE_HOME/csl`, or `~/.local/state/csl` when that
 variable is unset — except on installs that predate the config/state split,
 where an existing `~/.config/csl` keeps the role. `csl.StateDir()` in
-`services/csl/paths.go` is the one place that decides; see
+`paths.go` is the one place that decides; see
 [configuration](configuration.md#state-paths).
 
 ```
@@ -136,7 +136,7 @@ The fingerprint is `sha256(HEAD + "\n" + branch + "\n" + git status --porcelain 
 
 ### What's indexed
 
-`IndexRepo` walks the working tree (not the git object database), so uncommitted changes are searchable. The walk is `search.WalkRepo` in `internal/search/walk.go`, the one place the skip rules are applied (the outline reads the tree through it too). The directory names, the size limit and the `.cslignore` matcher live in `kit/cslignore`, which belt's large-read guard reads to pass a file csl leaves out. It skips:
+`IndexRepo` walks the working tree (not the git object database), so uncommitted changes are searchable. The walk is `search.WalkRepo` in `internal/search/walk.go`, the one place the skip rules are applied (the outline reads the tree through it too). The directory names, the size limit and the `.cslignore` matcher live in thismoon's `kit/cslignore`, which belt's large-read guard reads to pass a file csl leaves out. It skips:
 
 - any hidden directory except the repo root and the allowed names (rules out `.git`, `.cache`, `.venv`)
 - `node_modules`, `vendor`, `__pycache__`, `build`, `dist`, `target`
@@ -286,7 +286,7 @@ The MCP handler lives in `internal/mcpserver/tools_hybrid.go`; the CLI command i
 
 Repo names come from the `[remote "origin"]` URL in `.git/config`. Both SSH (`git@host:org/repo.git`) and HTTPS (`https://host/org/repo.git`) forms are parsed. If no origin is set, the name is the parent directory plus repo directory, joined by `/`.
 
-This walker is deliberately csl's own rather than the shared [`kit/repofind`](../../../kit/repofind/README.md) package the belt and suspenders guards use. Indexing rescans every checkout on the machine often enough that reading `.git/config` directly (no `git` subprocess) matters, and csl also needs the host for grouping. Only `ExpandHome` is shared. Two things outside csl depend on this layer's output shape. The shard files are named `<org>%2F<repo>_v<N>.zoekt`, and belt's `prefer-csl` hint reads the shard directory listing (never a csl process) to decide whether a swept path lies in an indexed repo. So shard naming is a small external contract, not a private detail.
+This walker is deliberately csl's own rather than the shared [`kit/repofind`](https://github.com/mad01/thismoon/blob/main/kit/repofind/README.md) package the belt and suspenders guards use. Indexing rescans every checkout on the machine often enough that reading `.git/config` directly (no `git` subprocess) matters, and csl also needs the host for grouping. Only `ExpandHome` is shared. Two things outside csl depend on this layer's output shape. The shard files are named `<org>%2F<repo>_v<N>.zoekt`, and belt's `prefer-csl` hint reads the shard directory listing (never a csl process) to decide whether a swept path lies in an indexed repo. So shard naming is a small external contract, not a private detail.
 
 ## Testing
 

@@ -5,7 +5,7 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/mad01/thismoon/services/csl/internal/gitcmd/gitcmdtest"
+	"github.com/mad01/code-search-local/v2/internal/gitcmd/gitcmdtest"
 )
 
 // TestRawGitFilesStartsNoProgramTheRepoNames: listing a repo's tracked

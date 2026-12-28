@@ -10,24 +10,54 @@ The CLI, `csl mcp`, `csl web`, and the search daemon share the same internal sea
 
 ## Install
 
-Prebuilt darwin/arm64 tarballs ship on each [`csl/vX.Y.Z` release](https://github.com/mad01/thismoon/releases) with `checksums.txt` and a cosign keyless bundle; verification steps are in `docs/RELEASING.md`. With mise, which needs a tool alias because every thismoon component releases from this one repository:
+### With mise
+
+[mise](https://mise.jdx.dev) installs the released binary, macOS arm64 only:
 
 ```sh
-mise tool-alias set csl github:mad01/thismoon
-mise use -g "csl[version_prefix=csl/]"
+mise use -g github:mad01/code-search-local
 ```
+
+Releases are tagged plain `vX.Y.Z`, so mise needs no tool alias and no `version_prefix`. The binary it installs is named `csl`.
+
+mise installs the binary and nothing else. A working setup also needs `git` on `PATH`, a config file that lists your directories ([Configuration](#configuration)), and the MCP server registered in Claude Code ([MCP](#mcp)).
+
+### From a release
+
+Each release, tagged `vX.Y.Z`, carries the binary as `csl_vX.Y.Z_darwin_arm64.tar.gz`, the MCP bundle `csl_vX.Y.Z_darwin_arm64.mcpb`, a `checksums.txt` over both, and `checksums.txt.bundle`, a keyless cosign signature of the checksums. [docs/releasing.md](docs/releasing.md#verifying-a-download) has the commands that verify a download. Releases up to 2.0.0 came from the [thismoon](https://github.com/mad01/thismoon) repo, tagged `csl/vX.Y.Z`.
 
 The tarball and the mise install carry a binary with the tree-sitter grammars compiled in, so neither needs Go or a C toolchain.
 
-Building from source needs the Go toolchain pinned in the repo's `go.mod` (1.27.4) and the Xcode Command Line Tools, because code chunking compiles tree-sitter grammars via cgo with no build-tag opt-out. That is also why `go install .../csl@latest` isn't a supported install path:
+### Claude Code plugin
+
+```
+/plugin install code-search-local --marketplace mad01/code-search-local
+```
+
+On a Claude Code version without `--marketplace`, add the marketplace first:
+
+```
+/plugin marketplace add mad01/code-search-local
+/plugin install code-search-local@code-search-local
+```
+
+The plugin registers the MCP server. It does not carry the binary: install `csl` first (above) and keep it on `PATH`, since the plugin starts the server as `csl mcp`.
+
+### From source
+
+Building needs the Go version in `go.mod` and the Xcode Command Line Tools, because code chunking compiles tree-sitter grammars via cgo with no build-tag opt-out. That is also why `go install github.com/mad01/code-search-local/v2/cmd/csl@latest` isn't a supported install path:
 
 ```sh
-git clone https://github.com/mad01/thismoon.git
-cd thismoon/services/csl
+git clone https://github.com/mad01/code-search-local.git
+cd code-search-local
 make install   # builds with version embedded, copies to ~/code/bin/csl, codesigns
 ```
 
-`git` must be on `PATH` either way. Semantic search needs a running [Ollama](https://ollama.com) with the embedding model pulled (`ollama pull unclemusclez/jina-embeddings-v2-base-code:f16`); lexical search works without it.
+On a machine managed by [ralph](https://github.com/mad01/ralph), the recipe in `recipes/csl/` builds and installs csl from this repo as a recipe source named `code-search-local`; see [the recipe's notes](recipes/csl/CLAUDE.md).
+
+### What else csl needs
+
+`git` must be on `PATH` however you install. Semantic search needs a running [Ollama](https://ollama.com) with the embedding model pulled (`ollama pull unclemusclez/jina-embeddings-v2-base-code:f16`); lexical search works without it.
 
 Verify:
 
@@ -139,7 +169,7 @@ A JSON API backs the web UI and you can call it directly (`127.0.0.1` only). It 
 curl 'http://localhost:7424/api/search?q=func%20Walk&mode=files_with_matches'
 curl 'http://localhost:7424/api/semantic_search?q=retry%20failed%20requests'
 curl 'http://localhost:7424/api/hybrid_search?q=retry%20failed%20requests'
-curl 'http://localhost:7424/api/read?repo=thismoon&file=internal/cli/root.go&start=1&end=20'
+curl 'http://localhost:7424/api/read?repo=code-search-local&file=internal/cli/root.go&start=1&end=20'
 curl 'http://localhost:7424/api/repos'
 curl 'http://localhost:7424/healthz'
 curl 'http://localhost:7424/version'
@@ -147,12 +177,14 @@ curl 'http://localhost:7424/version'
 
 ## MCP
 
+The [Claude Code plugin](#claude-code-plugin) registers the server. Without the plugin, register it once:
+
 ```sh
 claude mcp add --scope user csl -- csl mcp
 claude mcp list   # expect: csl: csl mcp - ✓ Connected
 ```
 
-`--scope user` makes the server available in every project; without it Claude Code registers csl for the current directory only. The registration stores the bare command name, so `csl` must be on the PATH of whatever launches Claude Code. A mise user who starts Claude Code from the Dock should register `"$HOME/.local/share/mise/shims/csl" mcp` instead. The ralph recipe does not register the server, because which agents run on a machine is machine-private wiring. Run the command above once, or ship it from your own companion recipe (`docs/adr/0006` at the repo root, worked example under `examples/dotfiles/recipes/agent-config/`, applied by agent-sync). Nothing needs to be running first, since the search daemon auto-starts on the first query and idles out on its own (see How it works). What does need to exist is `dirs` in the config file (see Configuration). Without at least one directory to walk, there's nothing to index. If a tool call comes back empty or erroring, run `csl doctor`.
+`--scope user` makes the server available in every project; without it Claude Code registers csl for the current directory only. The registration stores the bare command name, so `csl` must be on the PATH of whatever launches Claude Code. A mise user who starts Claude Code from the Dock should register `"$HOME/.local/share/mise/shims/csl" mcp` instead. The ralph recipe does not register the server, because which agents run on a machine is machine-private wiring. Run the command above once, or ship it from your own companion recipe ([thismoon ADR-0006](https://github.com/mad01/thismoon/blob/main/docs/adr/0006-recipe-layering-and-platform-deps.md); thismoon's [agent-config example](https://github.com/mad01/thismoon/tree/main/examples/dotfiles/recipes/agent-config), applied by agent-sync). Nothing needs to be running first, since the search daemon auto-starts on the first query and idles out on its own (see How it works). What does need to exist is `dirs` in the config file (see Configuration). Without at least one directory to walk, there's nothing to index. If a tool call comes back empty or erroring, run `csl doctor`.
 
 The MCP server exposes nineteen `csl_*` tools:
 
@@ -170,7 +202,7 @@ The two semantic tools are registered only when `semantic.enabled` is true in `c
 
 See [docs/mcp.md](docs/mcp.md) for the per-tool reference (inputs, return shape, defaults). Every tool takes a `response_format` parameter, `text` by default and `json` for the structured object; the other formats and the precedence rule are in the same document under Response formats.
 
-To skip the per-call permission prompt, add `"mcp__csl__*"` to `permissions.allow` in `~/.claude/settings.json`. If [belt](../../tools/belt/README.md) is registered as well, its `prefer-csl` hint answers a multi-file `grep` or `find` inside an indexed repo with the equivalent `csl search` command, and the `csl_search` call after it. So the agent gets steered from both sides (`hints.prefer-csl.enabled`, on by default; details in `tools/belt/docs/hooks.md`).
+To skip the per-call permission prompt, add `"mcp__csl__*"` to `permissions.allow` in `~/.claude/settings.json`. The plugin's tools carry a longer name, so for a plugin install add `"mcp__plugin_code-search-local_csl__*"` instead. If [belt](https://github.com/mad01/belt) is registered as well, its `prefer-csl` hint answers a multi-file `grep` or `find` inside an indexed repo with the equivalent `csl search` command, and the `csl_search` call after it. So the agent gets steered from both sides (`hints.prefer-csl.enabled`, on by default; details in [belt's hooks doc](https://github.com/mad01/belt/blob/main/docs/hooks.md)).
 
 ### Add this to your CLAUDE.md
 
@@ -209,7 +241,7 @@ An install made before config and state were split keeps using `~/.config/csl` f
 
 ## Use as a Go package
 
-`github.com/mad01/thismoon/services/csl/engine` is csl's lexical search as a library. You name the index directory and the repos; it reads no csl config or state. Its exported API only grows, and nothing in it changes or goes away (see `docs/adr/0064` at the repository root).
+`github.com/mad01/code-search-local/v2/engine` is csl's lexical search as a library. You name the index directory and the repos; it reads no csl config or state. Its exported API only grows, and nothing in it changes or goes away (see [`docs/adr/0004`](docs/adr/0004-csl-exposes-one-public-engine-package.md)).
 
 ```go
 eng, err := engine.Open(engine.Options{
@@ -232,8 +264,8 @@ Your program needs cgo (the tree-sitter grammars are C), the `git` binary on `PA
 ## Develop
 
 ```sh
-make build    # ./csl binary (fetches native ONNX/tokenizer libs first, macOS arm64)
-make test     # go test -timeout 120s ./... (unit tests use a fake embedder, no native libs needed)
+make build    # ./csl binary, version metadata stamped in
+make test     # recipe helper tests, then go test -timeout 120s ./... (a fake embedder, no Ollama needed)
 make lint     # golangci-lint run ./...
 ```
 
@@ -247,6 +279,7 @@ Further docs:
 - [Hooks](docs/hooks.md): the deprecated post-merge hook installer and the suspenders migration path.
 - [MCP server reference](docs/mcp.md): `csl mcp` tool reference for Claude Code.
 - [Architecture](docs/architecture.md): how the daemon, index, and MCP adapter fit together.
+- [Releasing](docs/releasing.md): how a release is cut, what it carries, and how to verify a download.
 
 ## Docs
 
@@ -257,4 +290,4 @@ Further docs:
 
 ## License
 
-BSD 3-Clause License - see the LICENSE file at the repository root.
+MIT. See [LICENSE](LICENSE).

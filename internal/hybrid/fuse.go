@@ -11,8 +11,8 @@ package hybrid
 import (
 	"sort"
 
-	"github.com/mad01/thismoon/services/csl/internal/search"
-	"github.com/mad01/thismoon/services/csl/internal/semantic"
+	"github.com/mad01/code-search-local/v2/internal/search"
+	"github.com/mad01/code-search-local/v2/internal/semantic"
 )
 
 // DefaultK is the standard RRF smoothing constant (Cormack et al., 2009).

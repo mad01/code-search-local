@@ -10,8 +10,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/mad01/thismoon/services/csl/internal/repo/finder"
-	"github.com/mad01/thismoon/services/csl/internal/worktree/worktreetest"
+	"github.com/mad01/code-search-local/v2/internal/repo/finder"
+	"github.com/mad01/code-search-local/v2/internal/worktree/worktreetest"
 )
 
 // oldState is state.json as a csl from before refusals reads and writes it.

@@ -12,11 +12,11 @@ import (
 
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 
-	"github.com/mad01/thismoon/services/csl/internal/daemon"
-	"github.com/mad01/thismoon/services/csl/internal/repo/config"
-	"github.com/mad01/thismoon/services/csl/internal/repo/repopath"
-	"github.com/mad01/thismoon/services/csl/internal/search"
-	"github.com/mad01/thismoon/services/csl/internal/semantic"
+	"github.com/mad01/code-search-local/v2/internal/daemon"
+	"github.com/mad01/code-search-local/v2/internal/repo/config"
+	"github.com/mad01/code-search-local/v2/internal/repo/repopath"
+	"github.com/mad01/code-search-local/v2/internal/search"
+	"github.com/mad01/code-search-local/v2/internal/semantic"
 )
 
 // indexInfoInput is the typed input for the csl_index_info tool: it takes no

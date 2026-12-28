@@ -16,9 +16,9 @@ import (
 	"syscall"
 	"time"
 
+	"github.com/mad01/code-search-local/v2/internal/ask"
 	"github.com/mad01/thismoon/kit/llm"
 	"github.com/mad01/thismoon/kit/progstatus"
-	"github.com/mad01/thismoon/services/csl/internal/ask"
 )
 
 const (

@@ -5,7 +5,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/mad01/thismoon/services/csl/internal/repo/config/configtest"
+	"github.com/mad01/code-search-local/v2/internal/repo/config/configtest"
 )
 
 func TestWebConfigMissingFile(t *testing.T) {

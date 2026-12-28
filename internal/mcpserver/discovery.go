@@ -6,9 +6,9 @@ import (
 	"sync"
 	"time"
 
+	"github.com/mad01/code-search-local/v2/internal/repo/config"
+	"github.com/mad01/code-search-local/v2/internal/repo/finder"
 	"github.com/mad01/thismoon/kit/repofind"
-	"github.com/mad01/thismoon/services/csl/internal/repo/config"
-	"github.com/mad01/thismoon/services/csl/internal/repo/finder"
 )
 
 // discoveryTTL bounds how long csl mcp reuses one walk of the configured

@@ -4,8 +4,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/mad01/thismoon/services/csl/internal/gitcmd/gitcmdtest"
-	"github.com/mad01/thismoon/services/csl/internal/worktree/worktreetest"
+	"github.com/mad01/code-search-local/v2/internal/gitcmd/gitcmdtest"
+	"github.com/mad01/code-search-local/v2/internal/worktree/worktreetest"
 )
 
 // TestFingerprintStartsNoProgramTheRepoNames: fingerprinting a dirty

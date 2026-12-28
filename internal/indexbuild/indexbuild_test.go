@@ -13,13 +13,13 @@ import (
 	"testing"
 	"time"
 
-	"github.com/mad01/thismoon/services/csl/internal/indexbuild"
-	"github.com/mad01/thismoon/services/csl/internal/indexbuild/indexbuildtest"
-	"github.com/mad01/thismoon/services/csl/internal/repo/finder"
-	"github.com/mad01/thismoon/services/csl/internal/search"
-	"github.com/mad01/thismoon/services/csl/internal/search/gittest"
-	"github.com/mad01/thismoon/services/csl/internal/syncer"
-	"github.com/mad01/thismoon/services/csl/internal/worktree/worktreetest"
+	"github.com/mad01/code-search-local/v2/internal/indexbuild"
+	"github.com/mad01/code-search-local/v2/internal/indexbuild/indexbuildtest"
+	"github.com/mad01/code-search-local/v2/internal/repo/finder"
+	"github.com/mad01/code-search-local/v2/internal/search"
+	"github.com/mad01/code-search-local/v2/internal/search/gittest"
+	"github.com/mad01/code-search-local/v2/internal/syncer"
+	"github.com/mad01/code-search-local/v2/internal/worktree/worktreetest"
 )
 
 // TestScope pins the repos a call checks and builds to the zoekt repo:
@@ -28,18 +28,18 @@ import (
 func TestScope(t *testing.T) {
 	repos := []finder.Repo{
 		{Name: "mad01/thismoon"},
-		{Name: "mad01/thismoon-arcade"},
+		{Name: "mad01/thismoon-extras"},
 		{Name: "mad01/dotfiles"},
 	}
 	tests := []struct {
 		expr string
 		want []string
 	}{
-		{"", []string{"mad01/thismoon", "mad01/thismoon-arcade", "mad01/dotfiles"}},
+		{"", []string{"mad01/thismoon", "mad01/thismoon-extras", "mad01/dotfiles"}},
 		{"^mad01/thismoon$", []string{"mad01/thismoon"}},
-		{"thismoon", []string{"mad01/thismoon", "mad01/thismoon-arcade"}},
-		{"THISMOON", []string{"mad01/thismoon", "mad01/thismoon-arcade"}},
-		{"dotfiles|arcade", []string{"mad01/thismoon-arcade", "mad01/dotfiles"}},
+		{"thismoon", []string{"mad01/thismoon", "mad01/thismoon-extras"}},
+		{"THISMOON", []string{"mad01/thismoon", "mad01/thismoon-extras"}},
+		{"dotfiles|extras", []string{"mad01/thismoon-extras", "mad01/dotfiles"}},
 		{"^MAD01/THISMOON$", []string{"mad01/thismoon"}},
 		{"^other/", nil},
 	}

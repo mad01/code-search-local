@@ -5,9 +5,9 @@ import (
 	"fmt"
 	"io"
 
-	"github.com/mad01/thismoon/services/csl/internal/daemon"
-	"github.com/mad01/thismoon/services/csl/internal/repo/finder"
-	"github.com/mad01/thismoon/services/csl/internal/semantic"
+	"github.com/mad01/code-search-local/v2/internal/daemon"
+	"github.com/mad01/code-search-local/v2/internal/repo/finder"
+	"github.com/mad01/code-search-local/v2/internal/semantic"
 )
 
 // runSemanticSync loads the embedding model and re-embeds the changed repos into
@@ -27,7 +27,7 @@ func runSemanticSync(ctx context.Context, w io.Writer, repos []finder.Repo, tty 
 		fmt.Fprintf(w, "semantic: skipped (embedding backend not ready: %v)\n", err)
 		return
 	}
-	// A bulk run unloads the model when it ends (docs/adr/0053).
+	// A bulk run unloads the model when it ends (docs/adr/0003).
 	defer func() { _ = emb.Unload(context.Background()) }()
 
 	fmt.Fprintf(w, "\nSemantically indexing %d repo(s)...\n", len(repos))
@@ -42,7 +42,7 @@ func runSemanticSync(ctx context.Context, w io.Writer, repos []finder.Repo, tty 
 	fmt.Fprintln(w)
 
 	// A running daemon holds the index from before the rebuild. Shut it down,
-	// best-effort, so the next query loads the new one (docs/adr/0053).
+	// best-effort, so the next query loads the new one (docs/adr/0003).
 	_ = daemon.Shutdown(daemon.DefaultSocketPath())
 }
 

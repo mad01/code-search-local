@@ -31,9 +31,9 @@ import (
 
 	"golang.org/x/sync/errgroup"
 
-	"github.com/mad01/thismoon/services/csl/internal/repo/finder"
-	"github.com/mad01/thismoon/services/csl/internal/search"
-	"github.com/mad01/thismoon/services/csl/internal/syncer"
+	"github.com/mad01/code-search-local/v2/internal/repo/finder"
+	"github.com/mad01/code-search-local/v2/internal/search"
+	"github.com/mad01/code-search-local/v2/internal/syncer"
 )
 
 // Scope narrows repos to the ones filter matches, by the case-insensitive

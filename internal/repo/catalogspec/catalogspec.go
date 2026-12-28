@@ -16,7 +16,7 @@
 // to a catalog service such as Backstage, and it does not validate the entity
 // beyond what it needs, because a descriptor a catalog would reject (say, a
 // Component with no owner) still names a system worth matching on
-// (docs/adr/0017).
+// (docs/adr/0001).
 package catalogspec
 
 import (
@@ -31,7 +31,7 @@ import (
 
 	"gopkg.in/yaml.v3"
 
-	"github.com/mad01/thismoon/services/csl/internal/repo/repopath"
+	"github.com/mad01/code-search-local/v2/internal/repo/repopath"
 )
 
 // PointerFile is the csl-only file at a repo root that names the descriptor

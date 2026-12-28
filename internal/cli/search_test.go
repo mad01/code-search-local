@@ -6,8 +6,8 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/mad01/thismoon/services/csl/internal/lexical"
-	"github.com/mad01/thismoon/services/csl/internal/search"
+	"github.com/mad01/code-search-local/v2/internal/lexical"
+	"github.com/mad01/code-search-local/v2/internal/search"
 )
 
 // TestOutputSearchResults_ContentMergesBlocks: content mode prints one header

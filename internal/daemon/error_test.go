@@ -8,7 +8,7 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
-	"github.com/mad01/thismoon/services/csl/internal/search"
+	"github.com/mad01/code-search-local/v2/internal/search"
 )
 
 func TestIsConnectionError_Unavailable(t *testing.T) {

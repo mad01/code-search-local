@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/mad01/thismoon/services/csl/internal/repo/finder"
+	"github.com/mad01/code-search-local/v2/internal/repo/finder"
 )
 
 // plantStore writes a one-chunk store for repo into indexDir, with the chunk's

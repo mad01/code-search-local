@@ -1,0 +1,38 @@
+# csl
+
+> A CLI, a localhost web UI and a Model Context Protocol (MCP) server that search the git checkouts on your own machine. csl indexes every repo under the directories you list with zoekt and answers in milliseconds, with no code sent to a cloud service. Semantic search is optional and runs on a local Ollama. Release builds target macOS on Apple Silicon.
+
+The repo is `mad01/code-search-local`; the binary is `csl`. One Go module, `github.com/mad01/code-search-local/v2`, under the MIT license. The binary prints its agent-facing docs with `csl docs`.
+
+## Docs
+
+- [README](https://raw.githubusercontent.com/mad01/code-search-local/main/README.md): what csl does, the install, the config file, the commands and the MCP tools
+- [Getting started](https://raw.githubusercontent.com/mad01/code-search-local/main/docs/getting-started.md): from the install to the first search, the MCP server and the web UI as a background service
+- [Operating](https://raw.githubusercontent.com/mad01/code-search-local/main/operating.md): how `csl` runs, where its config and state live, its failure modes and the first moves when it breaks
+- [Configuration](https://raw.githubusercontent.com/mad01/code-search-local/main/config.md): how the config file is found, every key and environment variable, with a full example
+- [Configuration guide](https://raw.githubusercontent.com/mad01/code-search-local/main/docs/configuration.md): the config file by topic, catalog descriptors and the state paths
+- [CLI reference](https://raw.githubusercontent.com/mad01/code-search-local/main/docs/cli.md): every subcommand and flag, with examples
+- [MCP reference](https://raw.githubusercontent.com/mad01/code-search-local/main/docs/mcp.md): every `csl_*` tool, its inputs, its output and the response formats
+- [Web UI](https://raw.githubusercontent.com/mad01/code-search-local/main/docs/web.md): the `csl web` pages and the JSON API behind them
+- [Semantic search](https://raw.githubusercontent.com/mad01/code-search-local/main/docs/semantic.md): search by meaning, the embedding models, the vector index and the docs index
+- [Hooks](https://raw.githubusercontent.com/mad01/code-search-local/main/docs/hooks.md): the reindex queue a post-merge hook feeds, and the deprecated hook installer
+- [Architecture](https://raw.githubusercontent.com/mad01/code-search-local/main/architecture.md): the package structure, the data flow of a query, storage and interfaces
+- [Architecture in depth](https://raw.githubusercontent.com/mad01/code-search-local/main/docs/architecture.md): the daemon, the index and the MCP adapter step by step
+- [Why](https://raw.githubusercontent.com/mad01/code-search-local/main/why.md): the problem csl solves, why it is a tool of its own, and its non-goals
+- [Releasing](https://raw.githubusercontent.com/mad01/code-search-local/main/docs/releasing.md): how a release is cut, what it carries, how to verify a download, and the repo settings the workflows need
+
+## Rules for agents
+
+- [Rules fragment](https://raw.githubusercontent.com/mad01/code-search-local/main/claude-md.md): when to use csl, and when the MCP tools or the CLI, ready to import into a CLAUDE.md
+- [CLI-only rules fragment](https://raw.githubusercontent.com/mad01/code-search-local/main/claude-md-cli.md): the same rules for a machine with csl on PATH and no MCP server
+
+## Recipe
+
+- [Recipe notes](https://raw.githubusercontent.com/mad01/code-search-local/main/recipes/csl/CLAUDE.md): what the ralph recipe installs and how a dotfiles repo uses it as a recipe source
+
+## Decision records
+
+- [0001](https://raw.githubusercontent.com/mad01/code-search-local/main/docs/adr/0001-csl-reads-catalog-descriptors-from-checkouts.md): csl reads catalog descriptors from the checkouts
+- [0002](https://raw.githubusercontent.com/mad01/code-search-local/main/docs/adr/0002-csl-post-merge-hook-queues-the-repo.md): the post-merge hook queues the repo and does not index it
+- [0003](https://raw.githubusercontent.com/mad01/code-search-local/main/docs/adr/0003-csl-model-in-ollama-index-in-daemon.md): the embedding model stays in Ollama, the code vector index in the daemon
+- [0004](https://raw.githubusercontent.com/mad01/code-search-local/main/docs/adr/0004-csl-exposes-one-public-engine-package.md): `engine/` is the one package other Go modules import

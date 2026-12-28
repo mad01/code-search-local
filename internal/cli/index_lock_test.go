@@ -13,11 +13,11 @@ import (
 
 	"github.com/spf13/cobra"
 
+	"github.com/mad01/code-search-local/v2/internal/queue"
+	"github.com/mad01/code-search-local/v2/internal/repo/finder"
+	"github.com/mad01/code-search-local/v2/internal/search"
+	"github.com/mad01/code-search-local/v2/internal/syncer"
 	"github.com/mad01/thismoon/kit/progstatus"
-	"github.com/mad01/thismoon/services/csl/internal/queue"
-	"github.com/mad01/thismoon/services/csl/internal/repo/finder"
-	"github.com/mad01/thismoon/services/csl/internal/search"
-	"github.com/mad01/thismoon/services/csl/internal/syncer"
 )
 
 // indexTestCmd is a bare command whose stdout and stderr land in buffers.

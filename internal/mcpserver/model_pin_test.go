@@ -8,11 +8,11 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/mad01/thismoon/services/csl/internal/lexical/lexicaltest"
-	"github.com/mad01/thismoon/services/csl/internal/repo/config"
-	"github.com/mad01/thismoon/services/csl/internal/repo/config/configtest"
-	"github.com/mad01/thismoon/services/csl/internal/semantic"
-	"github.com/mad01/thismoon/services/csl/internal/semantic/pintest"
+	"github.com/mad01/code-search-local/v2/internal/lexical/lexicaltest"
+	"github.com/mad01/code-search-local/v2/internal/repo/config"
+	"github.com/mad01/code-search-local/v2/internal/repo/config/configtest"
+	"github.com/mad01/code-search-local/v2/internal/semantic"
+	"github.com/mad01/code-search-local/v2/internal/semantic/pintest"
 )
 
 // pinEnv points csl at a config with the docs index switched by enabled,

@@ -12,8 +12,8 @@ import (
 	"testing"
 	"time"
 
+	"github.com/mad01/code-search-local/v2/internal/repo/finder"
 	"github.com/mad01/thismoon/kit/firstlaunchtest"
-	"github.com/mad01/thismoon/services/csl/internal/repo/finder"
 )
 
 const hungRemoteURL = "git@localhost:fake/repo.git"

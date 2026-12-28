@@ -13,7 +13,7 @@ Resolved in this order:
 
 A leading `~` is expanded in both the flag and the environment variable, so they work under launchd where no shell expands them first.
 
-The file is optional. With none, csl runs on defaults, no repos configured, and every surface names the path to create rather than failing. A file that exists but cannot be parsed is an error, since that machine was configured (docs/adr/0011).
+The file is optional. With none, csl runs on defaults, no repos configured, and every surface names the path to create rather than failing. A file that exists but cannot be parsed is an error, since that machine was configured ([thismoon ADR-0011](https://github.com/mad01/thismoon/blob/main/docs/adr/0011-config-conventions.md)).
 
 Loaded by the CLI and the MCP server on every invocation that needs to discover repos (`search`, `count`, `read`, `repo`, `doctor`, `index`, and most `csl_*` MCP tools).
 
@@ -194,7 +194,7 @@ Discovery also reads a repo's identity from a catalog descriptor at its root, so
 `.csl-catalog.yaml` is for a repo whose descriptor is not at the root, a monorepo or non-standard layout: one key, a repo-relative path that must stay inside the repo.
 
 ```yaml
-descriptor: services/csl/service-info.yaml
+descriptor: services/orders/service-info.yaml
 ```
 
 A minimal descriptor at that path:
@@ -203,10 +203,10 @@ A minimal descriptor at that path:
 apiVersion: catalog.mad01/v1alpha1
 kind: Component
 metadata:
-  name: csl
+  name: orders
 spec:
   owner: platform
-  system: thismoon
+  system: shop
 ```
 
 ## State paths

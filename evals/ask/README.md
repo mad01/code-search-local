@@ -10,10 +10,9 @@ picking the worker model, and again when the prompt or the model changes.
 ## Running it
 
 ```
-cd services/csl
 go run ./evals/ask -list             # the sign-off document, no network
 go run ./evals/ask -oracle           # grading gates, no network
-go run ./evals/ask -arms haiku55 -reps 1 -filter validmode   # one paid call
+go run ./evals/ask -arms haiku55 -reps 1 -filter sandbox     # one paid call
 go run ./evals/ask -arms haiku55 -reps 3 -split train        # one tuning round
 go run ./evals/ask -arms haiku55,sonnet55                    # one matrix, both splits
 go run ./evals/ask -via claude -arms opus55-low              # one arm through the claude CLI
@@ -127,23 +126,23 @@ One markdown file per case: YAML frontmatter, then the question.
 
 ```
 ---
-id: belt-validmode
-title: What validMode accepts
+id: flows-sandbox-values
+title: What parseSandbox accepts
 split: train
-query: 'sym:validMode'
-anchors: [tools/belt/internal/config/config.go]
+query: 'sym:parseSandbox'
+anchors: [services/flows/internal/config/grant.go]
 max_files: 1
 max_answer_chars: 700
 expected:
-  - '\bhard\b'
-  - '\b1044\b'
+  - 'sandboxOn|"on"'
+  - '\b141\b'
 forbidden:
-  - '(?i)\bmedium\b'
+  - '(?i)\bstrict\b'
 oracle: |
-  - validMode (tools/belt/internal/config/config.go:1044) accepts "", "hard" and "soft".
+  - parseSandbox (services/flows/internal/config/grant.go:141) accepts "on" and "off".
 notes: why it is here and what makes it hard
 ---
-Which mode values does validMode accept, and on which line is it defined?
+Which values does parseSandbox accept, and on which line is it defined?
 ```
 
 `query` is a zoekt query. The files it matches, in rank order and up to

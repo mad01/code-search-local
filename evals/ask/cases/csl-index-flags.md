@@ -2,8 +2,9 @@
 id: csl-index-flags
 title: Flags of the csl index command
 split: test
+repo: mad01/code-search-local
 query: 'indexCmd\.Flags -f:_test\.go'
-anchors: [services/csl/internal/cli/index.go]
+anchors: [internal/cli/index.go]
 max_files: 1
 max_answer_chars: 1400
 expected:

@@ -6,14 +6,14 @@ import (
 
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 
-	"github.com/mad01/thismoon/services/csl/internal/outline"
-	"github.com/mad01/thismoon/services/csl/internal/repo/config"
+	"github.com/mad01/code-search-local/v2/internal/outline"
+	"github.com/mad01/code-search-local/v2/internal/repo/config"
 )
 
 // outlineInput is the typed input for the csl_outline tool.
 type outlineInput struct {
 	Repo         string   `json:"repo,omitempty"          jsonschema:"case-insensitive regex or substring matched against the org/repo name; must resolve to exactly one repo; required unless worktree is set"`
-	Path         string   `json:"path,omitempty"          jsonschema:"directory inside the repo whose files contribute definitions (e.g. services/csl/internal); default the whole repo. References are always counted across the whole repo"`
+	Path         string   `json:"path,omitempty"          jsonschema:"directory inside the repo whose files contribute definitions (e.g. internal/search); default the whole repo. References are always counted across the whole repo"`
 	Kinds        []string `json:"kinds,omitempty"         jsonschema:"keep only these kinds: interface, struct, class, type, typealias, enum, namespace, function, method, methodSpec, const, var, field, enumerator, section; default all but field, enumerator, and section"`
 	Limit        int      `json:"limit,omitempty"         jsonschema:"maximum symbols to return (default 100, max 500); a cut result's next_limit is the value to pass for more"`
 	IncludeTests bool     `json:"include_tests,omitempty" jsonschema:"include test files (_test.go, test_*.py, *.test.ts, __tests__/, ...); default false leaves them out of both the definitions and the reference counts"`

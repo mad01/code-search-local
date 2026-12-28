@@ -1,0 +1,202 @@
+name: release
+
+on:
+  push:
+    branches:
+      - main
+  # Rebuild the assets of a release that already exists. Needed when the run
+  # that cut a release created it but skipped or failed the artifacts job.
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "existing release tag, e.g. v2.1.0"
+        required: true
+        type: string
+
+# Two merges to main racing release-please can double-process the release PR.
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+# Read-only by default; release-please and artifacts widen it per job.
+permissions:
+  contents: read
+
+jobs:
+  release-please:
+    name: release-please
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    # The App secrets live in the release environment, which runs from main
+    # only, so a workflow on another branch cannot read the key.
+    environment: release
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+    # The package sits at the repo root, so the action writes its outputs
+    # without a path prefix.
+    outputs:
+      release_created: ${{ steps.release.outputs.release_created }}
+      tag_name: ${{ steps.release.outputs.tag_name }}
+      prs_created: ${{ steps.release.outputs.prs_created }}
+      prs: ${{ steps.release.outputs.prs }}
+    steps:
+      # A GitHub App token, not GITHUB_TOKEN: a pull request GITHUB_TOKEN
+      # opens triggers no workflow, so ci.yml would never run on it and
+      # ci-ok would never report.
+      - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        id: app-token
+        with:
+          app-id: ${{ secrets.RELEASE_APP_ID }}
+          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+
+      - uses: googleapis/release-please-action@668c1de704f17c706ec89857d41bc761a4835d9a # v5.0.2
+        id: release
+        with:
+          token: ${{ steps.app-token.outputs.token }}
+
+  # Turns on auto-merge for the release PR this run opened or updated, so it
+  # lands once its required checks pass. The App token makes that merge a
+  # push this workflow sees, which cuts the tag. A job of its own, so a
+  # failure here never blocks artifacts in the same run.
+  release-pr-automerge:
+    name: release PR auto-merge
+    needs: release-please
+    if: needs.release-please.outputs.prs_created == 'true'
+    runs-on: ubuntu-latest
+    environment: release
+    steps:
+      - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        id: app-token
+        with:
+          app-id: ${{ secrets.RELEASE_APP_ID }}
+          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+
+      - name: Turn on auto-merge
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          PRS: ${{ needs.release-please.outputs.prs }}
+        run: |
+          for pr in $(jq -r '.[].number' <<<"$PRS"); do
+            gh pr merge "$pr" --auto --squash --repo "$GITHUB_REPOSITORY"
+          done
+
+  artifacts:
+    name: artifacts
+    needs: release-please
+    # On workflow_dispatch release-please is skipped, and a skip cascades to
+    # every downstream job whose condition has no status function.
+    # !cancelled() stops the cascade; on push, release_created is only true
+    # when release-please succeeded and cut a release.
+    if: ${{ !cancelled() && (github.event_name == 'workflow_dispatch' || needs.release-please.outputs.release_created == 'true') }}
+    # darwin/arm64 is the one platform that ships, and csl needs cgo for its
+    # tree-sitter grammars; building on a macOS arm64 runner needs no
+    # cross-compile.
+    runs-on: macos-15
+    permissions:
+      contents: write # upload assets to the GitHub Release
+      id-token: write # cosign keyless signing and the MCP registry login, both via GitHub OIDC
+    env:
+      TAG: ${{ inputs.tag || needs.release-please.outputs.tag_name }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ env.TAG }}
+
+      - name: The release exists
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release view "$TAG" --json tagName
+
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+
+      # The buildinfo package comes from the github.com/mad01/thismoon
+      # module; -X sets it by import path. checksums.txt covers every asset
+      # so a single cosign verify-blob vouches for all of them.
+      - name: Build the tarball and the MCP bundle
+        run: |
+          name=csl
+          short_sha=$(git rev-parse --short HEAD)
+          buildinfo="github.com/mad01/thismoon/buildinfo"
+          ldflags="-X ${buildinfo}.Version=${TAG}-${short_sha}"
+          ldflags="$ldflags -X ${buildinfo}.Commit=$(git rev-parse HEAD)"
+          ldflags="$ldflags -X ${buildinfo}.Tag=${TAG}"
+          ldflags="$ldflags -X ${buildinfo}.BuildTime=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          mkdir -p dist
+          CGO_ENABLED=1 GOOS=darwin GOARCH=arm64 \
+            go build -trimpath -ldflags "$ldflags" -o "dist/${name}" "./cmd/${name}"
+          tar -C dist -czf "dist/${name}_${TAG}_darwin_arm64.tar.gz" "$name"
+          # The MCP registry entry points at an MCPB bundle of the same
+          # binary. The manifest to publish stays in mcpb/, out of dist/, so
+          # no upload glob takes it.
+          .github/scripts/mcpb-pack.sh server.json "dist/${name}" "$TAG" mcpb
+          cp mcpb/*.mcpb dist/
+          rm "dist/${name}"
+          cd dist && shasum -a 256 ./*.tar.gz ./*.mcpb > checksums.txt
+
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+
+      # Verify with:
+      #   cosign verify-blob \
+      #     --bundle checksums.txt.bundle \
+      #     --certificate-identity-regexp '^https://github.com/mad01/code-search-local/' \
+      #     --certificate-oidc-issuer https://token.actions.githubusercontent.com \
+      #     checksums.txt
+      - name: Sign checksums (keyless)
+        run: cosign sign-blob --yes --bundle dist/checksums.txt.bundle dist/checksums.txt
+
+      - name: Upload release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$TAG" dist/*.tar.gz dist/*.mcpb dist/checksums.txt dist/checksums.txt.bundle --clobber
+
+      # The bundle also goes on a release of its own, tagged
+      # mcpb-csl-<X.Y.Z> and never marked latest. A re-run of this job
+      # rebuilds new bytes and clobbers the assets above, but the registry
+      # entry, published once, keeps its hash. So when the bundle release
+      # exists, its bundle stays and the manifest takes that bundle's hash,
+      # and the registry entry and the file it names never differ.
+      - name: Release the MCP bundle under a tag of its own
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          bundle_tag=$(cat mcpb/bundle-tag)
+          if gh release view "$bundle_tag" > /dev/null 2>&1; then
+            gh release download "$bundle_tag" --pattern '*.mcpb' --dir mcpb/published
+            sha=$(shasum -a 256 mcpb/published/*.mcpb | cut -d' ' -f1)
+            jq --arg sha "$sha" '.packages[0].fileSha256 = $sha' mcpb/server.json > mcpb/server.json.tmp
+            mv mcpb/server.json.tmp mcpb/server.json
+          else
+            gh release create "$bundle_tag" mcpb/*.mcpb --target "$(git rev-parse HEAD)" --latest=false \
+              --title "$bundle_tag" \
+              --notes "The MCP Bundle of ${TAG}, the file its MCP registry entry points at. The release ${TAG} holds the same file with its checksum and signature."
+          fi
+
+      # The registry entry points at the bundle released above, so this runs
+      # last. mcp-publisher is pinned and its Sigstore bundle checked before
+      # it runs. The login uses this job's GitHub OIDC token, which proves
+      # the io.github.mad01 name space, and comes right before the publish
+      # because the registry token is short-lived. --skip-existing keeps a
+      # re-run of the same tag green.
+      - name: Publish to the MCP registry
+        env:
+          MCP_PUBLISHER_VERSION: v1.8.37
+        run: |
+          set -euo pipefail
+          archive="mcp-publisher_darwin_arm64.tar.gz"
+          base_url="https://github.com/modelcontextprotocol/registry/releases/download/${MCP_PUBLISHER_VERSION}"
+          curl --fail --location --silent --show-error --output "$archive" "$base_url/$archive"
+          curl --fail --location --silent --show-error --output "$archive.sigstore.json" "$base_url/$archive.sigstore.json"
+          cosign verify-blob \
+            --bundle "$archive.sigstore.json" \
+            --certificate-identity "https://github.com/modelcontextprotocol/registry/.github/workflows/release.yml@refs/tags/${MCP_PUBLISHER_VERSION}" \
+            --certificate-oidc-issuer "https://token.actions.githubusercontent.com" \
+            "$archive"
+          tar xzf "$archive" mcp-publisher
+          ./mcp-publisher validate mcpb/server.json
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish --skip-existing mcpb/server.json

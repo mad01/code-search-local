@@ -12,9 +12,9 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/mad01/thismoon/services/csl/internal/grammar"
-	"github.com/mad01/thismoon/services/csl/internal/repo/config"
-	"github.com/mad01/thismoon/services/csl/internal/repo/finder"
+	"github.com/mad01/code-search-local/v2/internal/grammar"
+	"github.com/mad01/code-search-local/v2/internal/repo/config"
+	"github.com/mad01/code-search-local/v2/internal/repo/finder"
 )
 
 // markdownLang is the language tag a file needs to be in scope.

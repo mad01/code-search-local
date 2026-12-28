@@ -9,9 +9,9 @@ import (
 	"github.com/alpkeskin/gotoon"
 	"github.com/spf13/cobra"
 
-	"github.com/mad01/thismoon/services/csl/internal/picker"
-	"github.com/mad01/thismoon/services/csl/internal/repo/config"
-	"github.com/mad01/thismoon/services/csl/internal/repo/finder"
+	"github.com/mad01/code-search-local/v2/internal/picker"
+	"github.com/mad01/code-search-local/v2/internal/repo/config"
+	"github.com/mad01/code-search-local/v2/internal/repo/finder"
 )
 
 var (

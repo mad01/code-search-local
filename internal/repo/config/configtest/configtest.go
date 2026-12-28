@@ -5,8 +5,8 @@ package configtest
 import (
 	"testing"
 
+	"github.com/mad01/code-search-local/v2/internal/repo/config"
 	"github.com/mad01/thismoon/kit/confdir/confdirtest"
-	"github.com/mad01/thismoon/services/csl/internal/repo/config"
 )
 
 // Isolate moves HOME and the XDG roots under home for the rest of the test

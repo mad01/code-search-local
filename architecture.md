@@ -56,7 +56,7 @@ only csl-specific result rendering in its own embedded assets.
 
 ### Import surface
 
-`engine/` is the one package another Go module can import (docs/adr/0064).
+`engine/` is the one package another Go module can import (docs/adr/0004).
 It sits beside the four surfaces as one more caller of `internal/search`,
 and it skips the daemon. Its caller hands it the index directory and the
 repos, and every query it runs is limited to those repos, so it can share a

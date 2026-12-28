@@ -1,0 +1,10 @@
+# Repo-local belt overlay (hints only; guards never read this file). Read by
+# the commit-policy and lint-policy hints after a `git commit` here.
+hints:
+  commit-policy:
+    message: >-
+      code-search-local main is PR-only, enforced by a GitHub ruleset that also
+      requires the ci-ok check, so a direct push is rejected server-side.
+  lint-policy:
+    message: >-
+      run make fmt, then make lint, at the repo root before pushing.

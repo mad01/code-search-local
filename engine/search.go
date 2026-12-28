@@ -12,7 +12,7 @@ import (
 	"github.com/sourcegraph/zoekt"
 	zoektsearch "github.com/sourcegraph/zoekt/search"
 
-	"github.com/mad01/thismoon/services/csl/internal/search"
+	"github.com/mad01/code-search-local/v2/internal/search"
 )
 
 // ErrInvalidQuery is the error Search and Count return for a query that

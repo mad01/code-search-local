@@ -9,7 +9,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/mad01/thismoon/services/csl/internal/repo/config"
+	"github.com/mad01/code-search-local/v2/internal/repo/config"
 )
 
 const (
@@ -24,7 +24,7 @@ const (
 	// ollamaKeepAlive is how long Ollama keeps the model resident after a
 	// request. Interactive queries reuse the warm model; bulk indexing calls
 	// Unload when done instead of leaving it loaded for this window
-	// (docs/adr/0053).
+	// (docs/adr/0003).
 	ollamaKeepAlive = "20m"
 	// ollamaNumCtx is the context window requested per embed call. It must
 	// exceed the largest chunk EmbedText (maxChunkBodyChars plus breadcrumb,

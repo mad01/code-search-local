@@ -2,23 +2,38 @@ package main
 
 import (
 	"os"
+	"os/exec"
 	"path/filepath"
 	"strings"
 	"testing"
 )
 
-// repoRootDir is the thismoon checkout the package sits in, so the gates
-// can read corpus files without a csl search.
-func repoRootDir(t *testing.T) string {
+// repoRootDir is the directory that holds repo's files, so the gates can
+// read a case's corpus without a csl search. A case's repo is a module of
+// this build: this checkout for csl's own cases, and thismoon in the module
+// cache, at the version go.mod pins.
+func repoRootDir(t *testing.T, repo string) string {
 	t.Helper()
-	root, err := filepath.Abs(filepath.Join("..", "..", "..", ".."))
+	module := modulePath(repo)
+	out, err := exec.Command("go", "list", "-m", "-f", "{{.Dir}}", module).Output()
 	if err != nil {
-		t.Fatal(err)
+		t.Fatalf("go list -m %s: %v", module, err)
 	}
-	if _, err := os.Stat(filepath.Join(root, "go.mod")); err != nil {
-		t.Fatalf("repo root %s: %v", root, err)
+	root := strings.TrimSpace(string(out))
+	if root == "" {
+		t.Fatalf("module %s is not in the module cache; run go mod download", module)
 	}
 	return root
+}
+
+// modulePath is the Go module of repo. This repo's module path ends in its
+// major version, which the repo name leaves out.
+func modulePath(repo string) string {
+	module := "github.com/" + repo
+	if repo == "mad01/code-search-local" {
+		return module + "/v2"
+	}
+	return module
 }
 
 // anchorCorpus builds a case's corpus from its anchors alone, read from the
@@ -59,13 +74,12 @@ func TestCasesLoad(t *testing.T) {
 // with no wrong line claim, an empty answer scores none, and the corpus
 // echoed back fails the budget.
 func TestGates(t *testing.T) {
-	root := repoRootDir(t)
 	cases, err := loadCases("cases")
 	if err != nil {
 		t.Fatal(err)
 	}
 	for _, c := range cases {
-		corpus := anchorCorpus(t, root, c)
+		corpus := anchorCorpus(t, repoRootDir(t, c.Repo), c)
 		g := grade(c, corpus, c.Oracle)
 		if !g.Pass || g.LineClaimsWrong != 0 {
 			t.Errorf(

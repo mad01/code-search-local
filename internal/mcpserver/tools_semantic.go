@@ -8,10 +8,10 @@ import (
 
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 
-	"github.com/mad01/thismoon/services/csl/internal/daemon"
-	pb "github.com/mad01/thismoon/services/csl/internal/daemon/proto"
-	"github.com/mad01/thismoon/services/csl/internal/search"
-	"github.com/mad01/thismoon/services/csl/internal/semantic"
+	"github.com/mad01/code-search-local/v2/internal/daemon"
+	pb "github.com/mad01/code-search-local/v2/internal/daemon/proto"
+	"github.com/mad01/code-search-local/v2/internal/search"
+	"github.com/mad01/code-search-local/v2/internal/semantic"
 )
 
 const defaultSemanticK = 10
@@ -85,7 +85,7 @@ func handleSemanticSearch(
 	filter := semanticFilter(in.Repo, in.Lang)
 
 	// Daemon-first, ensured via the lexical index dir like the other tools
-	// (docs/adr/0053). semantic cannot import daemon (cycle), so the
+	// (docs/adr/0003). semantic cannot import daemon (cycle), so the
 	// fallback is duplicated here.
 	socketPath := daemon.DefaultSocketPath()
 	if lexDir, lexErr := search.DefaultIndexDir(); lexErr == nil {

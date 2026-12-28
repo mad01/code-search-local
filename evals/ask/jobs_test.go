@@ -13,11 +13,11 @@ import (
 	"testing"
 	"time"
 
+	"github.com/mad01/code-search-local/v2/internal/ask"
 	"github.com/mad01/thismoon/kit/evalbatch"
 	"github.com/mad01/thismoon/kit/llm"
 	"github.com/mad01/thismoon/kit/progstatus"
 	"github.com/mad01/thismoon/kit/workflow"
-	"github.com/mad01/thismoon/services/csl/internal/ask"
 )
 
 // The fake backend's usage block, the same on every call.

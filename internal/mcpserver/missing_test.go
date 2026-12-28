@@ -5,10 +5,10 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/mad01/thismoon/services/csl/internal/indexbuild"
-	"github.com/mad01/thismoon/services/csl/internal/indexbuild/indexbuildtest"
-	"github.com/mad01/thismoon/services/csl/internal/repo/finder"
-	"github.com/mad01/thismoon/services/csl/internal/syncer"
+	"github.com/mad01/code-search-local/v2/internal/indexbuild"
+	"github.com/mad01/code-search-local/v2/internal/indexbuild/indexbuildtest"
+	"github.com/mad01/code-search-local/v2/internal/repo/finder"
+	"github.com/mad01/code-search-local/v2/internal/syncer"
 )
 
 // missingTool is one tool call for the fleet's marker: the repos its answer

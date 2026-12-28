@@ -21,7 +21,7 @@ func pageBytes(name string) ([]byte, error) {
 
 // assetsHandler serves static files under assets/static at /assets/*. The
 // paths carry no version, so every file goes out with Cache-Control:
-// no-cache (docs/adr/0005). Returns 404s gracefully if no static dir is
+// no-cache (thismoon ADR-0005). Returns 404s gracefully if no static dir is
 // embedded.
 func assetsHandler() http.Handler {
 	sub, err := fs.Sub(assetsFS, "assets/static")

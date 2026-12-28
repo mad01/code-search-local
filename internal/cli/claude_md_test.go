@@ -10,7 +10,7 @@ import (
 	"github.com/spf13/cobra"
 	"github.com/spf13/pflag"
 
-	"github.com/mad01/thismoon/services/csl"
+	"github.com/mad01/code-search-local/v2"
 )
 
 // TestClaudeMDCLIBlockMatchesCommands is the cheat-sheet gate. The fenced sh

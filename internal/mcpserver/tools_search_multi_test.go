@@ -15,10 +15,10 @@ import (
 
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 
-	"github.com/mad01/thismoon/services/csl/internal/lexical"
-	"github.com/mad01/thismoon/services/csl/internal/repo/config/configtest"
-	"github.com/mad01/thismoon/services/csl/internal/repo/finder"
-	"github.com/mad01/thismoon/services/csl/internal/search"
+	"github.com/mad01/code-search-local/v2/internal/lexical"
+	"github.com/mad01/code-search-local/v2/internal/repo/config/configtest"
+	"github.com/mad01/code-search-local/v2/internal/repo/finder"
+	"github.com/mad01/code-search-local/v2/internal/search"
 )
 
 // multiFake is a lexical.Backend the concurrent workers can share: results

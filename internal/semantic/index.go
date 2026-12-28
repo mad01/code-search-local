@@ -12,12 +12,12 @@ import (
 	"path/filepath"
 	"strings"
 
+	"github.com/mad01/code-search-local/v2"
+	"github.com/mad01/code-search-local/v2/internal/gitcmd"
+	"github.com/mad01/code-search-local/v2/internal/grammar"
+	"github.com/mad01/code-search-local/v2/internal/repo/finder"
+	"github.com/mad01/code-search-local/v2/internal/search"
 	"github.com/mad01/thismoon/kit/cslignore"
-	"github.com/mad01/thismoon/services/csl"
-	"github.com/mad01/thismoon/services/csl/internal/gitcmd"
-	"github.com/mad01/thismoon/services/csl/internal/grammar"
-	"github.com/mad01/thismoon/services/csl/internal/repo/finder"
-	"github.com/mad01/thismoon/services/csl/internal/search"
 )
 
 // indexDirName is the semantic index's directory inside csl's state

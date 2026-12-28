@@ -12,12 +12,12 @@ import (
 
 	"github.com/spf13/cobra"
 
+	"github.com/mad01/code-search-local/v2"
+	"github.com/mad01/code-search-local/v2/internal/refresh"
+	"github.com/mad01/code-search-local/v2/internal/repo/config"
+	"github.com/mad01/code-search-local/v2/internal/web"
 	"github.com/mad01/thismoon/buildinfo"
 	"github.com/mad01/thismoon/kit/httpserve"
-	"github.com/mad01/thismoon/services/csl"
-	"github.com/mad01/thismoon/services/csl/internal/refresh"
-	"github.com/mad01/thismoon/services/csl/internal/repo/config"
-	"github.com/mad01/thismoon/services/csl/internal/web"
 )
 
 var webPortFlag int
@@ -105,7 +105,7 @@ func runWeb(_ *cobra.Command, _ []string) error {
 // webConfig loads the csl config for the web server and says so when there is
 // none. Load already treats a missing file as defaults, which is what keeps a
 // fresh install from crash-looping under a keep_alive service manager; the log
-// line is the "and then must say so" half of that (docs/adr/0011), since a server
+// line is the "and then must say so" half of that (thismoon ADR-0011), since a server
 // serving zero repos otherwise looks broken rather than unconfigured. A file
 // that exists but does not parse stays a hard error.
 func webConfig() (*config.Config, error) {
@@ -119,7 +119,7 @@ func webConfig() (*config.Config, error) {
 	return cfg, nil
 }
 
-// listenAddr pins the loopback interface explicitly (docs/adr/0011). A bare
+// listenAddr pins the loopback interface explicitly (thismoon ADR-0011). A bare
 // ":<port>" would listen on 0.0.0.0 (all interfaces), exposing local source
 // code to anything that can route to this machine. The UI is
 // unauthenticated, so it must stay reachable only from localhost.

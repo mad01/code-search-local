@@ -6,7 +6,7 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/mad01/thismoon/services/csl/internal/refresh"
+	"github.com/mad01/code-search-local/v2/internal/refresh"
 )
 
 // fakeRefresher implements the refresher seam for handler tests.

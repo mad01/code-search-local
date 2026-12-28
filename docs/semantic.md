@@ -366,8 +366,9 @@ embed request, csl then asks Ollama which file the name loads (`POST
 /api/show`) and hashes that file itself. It sends nothing unless the hash
 is the pin. With no pin, csl behaves as before.
 
-csl publishes the file it was tested with as a release of this repo,
-tag `models/qwen3-embedding-0.6b-q8_0/v1`. The file is
+The file csl was tested with is a release of the
+[thismoon](https://github.com/mad01/thismoon) repo, tag
+`models/qwen3-embedding-0.6b-q8_0/v1`. The file is
 `Qwen3-Embedding-0.6B-Q8_0.gguf` (639,150,592 bytes), with `SHA256SUMS`,
 `LICENSE` and `SOURCE.md` beside it. Its SHA-256 is:
 

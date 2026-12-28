@@ -9,9 +9,9 @@ import (
 
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 
+	"github.com/mad01/code-search-local/v2/internal/outline"
+	"github.com/mad01/code-search-local/v2/internal/repo/config/configtest"
 	"github.com/mad01/thismoon/kit/mcptest"
-	"github.com/mad01/thismoon/services/csl/internal/outline"
-	"github.com/mad01/thismoon/services/csl/internal/repo/config/configtest"
 )
 
 // setupOutlineTestRepo lays out one discoverable repo where a.go defines Foo

@@ -6,9 +6,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/mad01/thismoon/services/csl/internal/lexical"
-	"github.com/mad01/thismoon/services/csl/internal/lexical/lexicaltest"
-	"github.com/mad01/thismoon/services/csl/internal/repo/finder"
+	"github.com/mad01/code-search-local/v2/internal/lexical"
+	"github.com/mad01/code-search-local/v2/internal/lexical/lexicaltest"
+	"github.com/mad01/code-search-local/v2/internal/repo/finder"
 )
 
 // fixtureIndex indexes the shared two-file test/repo (lexicaltest.Index).

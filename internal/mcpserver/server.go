@@ -11,8 +11,8 @@ package mcpserver
 import (
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 
+	"github.com/mad01/code-search-local/v2"
 	"github.com/mad01/thismoon/kit/agentdoc"
-	"github.com/mad01/thismoon/services/csl"
 )
 
 // Name is the MCP server name advertised during the initialize handshake.

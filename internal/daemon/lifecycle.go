@@ -9,7 +9,7 @@ import (
 	"strings"
 	"syscall"
 
-	"github.com/mad01/thismoon/services/csl"
+	"github.com/mad01/code-search-local/v2"
 )
 
 // DefaultSocketPath returns the search server's Unix socket inside csl's

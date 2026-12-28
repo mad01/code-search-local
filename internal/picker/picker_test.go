@@ -568,7 +568,7 @@ func TestPickInsertMidQueryRefilters(t *testing.T) {
 func TestFindAll(t *testing.T) {
 	plain := []string{
 		"mad01/dotfiles @ /code/dotfiles",
-		"mad01/rollroll  air-mustache-man  owner:mad01  system:rollroll @ /code/rollroll",
+		"mad01/sample-game  sample-component  owner:mad01  system:sample-game @ /code/sample-game",
 		"mad01/ralph  ralph-cli  owner:mad01  system:ralph @ /code/ralph",
 		"mad01/brain  brain-cli  owner:mad01  system:brain @ /code/brain",
 	}
@@ -578,13 +578,13 @@ func TestFindAll(t *testing.T) {
 		want  []int // matched item indexes, best first
 	}{
 		{name: "no terms keeps original order", terms: nil, want: []int{0, 1, 2, 3}},
-		{name: "one term", terms: []string{"rollroll"}, want: []int{1}},
+		{name: "one term", terms: []string{"sample-game"}, want: []int{1}},
 		{
 			name:  "two terms both required",
-			terms: []string{"system:roll", "mustache"},
+			terms: []string{"system:sample", "component"},
 			want:  []int{1},
 		},
-		{name: "terms in any order", terms: []string{"mustache", "system:roll"}, want: []int{1}},
+		{name: "terms in any order", terms: []string{"component", "system:sample"}, want: []int{1}},
 		{name: "second term narrows", terms: []string{"cli", "brain"}, want: []int{3}},
 		{name: "term nothing holds", terms: []string{"ralph", "zzz"}, want: []int{}},
 	}

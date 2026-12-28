@@ -7,8 +7,8 @@ import (
 	"path/filepath"
 	"strings"
 
+	"github.com/mad01/code-search-local/v2/internal/gitcmd"
 	"github.com/mad01/thismoon/kit/cslignore"
-	"github.com/mad01/thismoon/services/csl/internal/gitcmd"
 )
 
 // WalkFile is one regular file the repo walk visits.

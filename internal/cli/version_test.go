@@ -17,7 +17,7 @@ func pinBuildInfo(t *testing.T) buildinfo.Info {
 	want := buildinfo.Info{
 		Version:   "abc1234",
 		Commit:    "abc1234000000000000000000000000000000000",
-		Tag:       "csl/v0.0.0",
+		Tag:       "v0.0.0",
 		BuildTime: "2026-08-13T09:00:00Z",
 	}
 	orig := buildinfo.Info{

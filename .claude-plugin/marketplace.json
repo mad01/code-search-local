@@ -1,0 +1,14 @@
+{
+  "name": "code-search-local",
+  "owner": {
+    "name": "mad01",
+    "url": "https://github.com/mad01"
+  },
+  "plugins": [
+    {
+      "name": "code-search-local",
+      "source": "./",
+      "description": "The csl MCP server: search, read and outline the code in your local git checkouts."
+    }
+  ]
+}
