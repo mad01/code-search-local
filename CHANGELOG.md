@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.1.1](https://github.com/mad01/code-search-local/compare/v2.1.0...v2.1.1) (2026-12-28)
+
+
+### Bug Fixes
+
+* **deps:** bump github.com/mattn/go-runewidth ([#5](https://github.com/mad01/code-search-local/issues/5)) ([c98fc33](https://github.com/mad01/code-search-local/commit/c98fc330dfd531714eb6288787190ee1c3fdc03a))
+
 ## [2.1.0](https://github.com/mad01/code-search-local/compare/v2.0.0...v2.1.0) (2026-12-28)
 
 
