@@ -9,7 +9,7 @@ import (
 
 	"github.com/mad01/code-search-local/v2/internal/ask"
 	"github.com/mad01/code-search-local/v2/internal/repo/config"
-	"github.com/mad01/thismoon/kit/llm"
+	"github.com/mad01/moon-kit/llm"
 )
 
 // namedBackend is a worker that only reports its name and model.
@@ -23,7 +23,7 @@ func (namedBackend) Complete(context.Context, string, string) (string, error) {
 
 // TestAskBackend covers the three outcomes: a resolved worker and a missing
 // one both pass with a note, since search works without csl_ask, and only a
-// config value kit/llm cannot run fails.
+// config value moon-kit/llm cannot run fails.
 func TestAskBackend(t *testing.T) {
 	resolved := func(ask.Settings, func(llm.CallInfo)) (llm.Backend, error) {
 		return namedBackend{}, nil

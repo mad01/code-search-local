@@ -17,8 +17,8 @@ import (
 	"time"
 
 	"github.com/mad01/code-search-local/v2/internal/ask"
-	"github.com/mad01/thismoon/kit/llm"
-	"github.com/mad01/thismoon/kit/progstatus"
+	"github.com/mad01/moon-kit/llm"
+	"github.com/mad01/moon-kit/progstatus"
 )
 
 const (
@@ -33,7 +33,7 @@ const (
 )
 
 // Arm is one worker model at one effort. Every arm gets the same prompt and
-// message through the run's backend (kit/llm); Model is the canonical
+// message through the run's backend (moon-kit/llm); Model is the canonical
 // Anthropic id and the backend translates it.
 type Arm struct {
 	ID     string `json:"id"`
@@ -210,7 +210,7 @@ type runOptions struct {
 	report    string
 	regrade   string
 
-	// selectBackend builds a backend from kit/llm options; nil is
+	// selectBackend builds a backend from moon-kit/llm options; nil is
 	// llm.Select. Tests put a fake here, so no test calls a provider.
 	selectBackend func(llm.Options) (llm.Backend, error)
 }
@@ -257,7 +257,7 @@ func run(opts runOptions, status *progstatus.Reporter) error {
 }
 
 // runBatch asks every (arm, case, rep) job of the selection and writes the
-// run directory. The jobs are a kit/evalbatch batch (jobs.go), so a rerun
+// run directory. The jobs are a moon-kit/evalbatch batch (jobs.go), so a rerun
 // into the same -out asks only the jobs that have not finished, and gives
 // each job that ended in an error row a new round, up to -max-rounds. One
 // process at a time works in a run directory: open locks it until the
@@ -396,7 +396,7 @@ func writeRun(dir string, meta runMeta, res batchResults) error {
 }
 
 // resolveVia turns the -via flag into the backend name the run records.
-// "auto" is kit/llm's empty selector; the probe here fails early on a
+// "auto" is moon-kit/llm's empty selector; the probe here fails early on a
 // missing backend instead of once per job.
 func resolveVia(selectBackend func(llm.Options) (llm.Backend, error), via string) (string, error) {
 	if via == "auto" {

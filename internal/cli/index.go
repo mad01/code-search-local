@@ -20,7 +20,7 @@ import (
 	"github.com/mad01/code-search-local/v2/internal/search"
 	"github.com/mad01/code-search-local/v2/internal/semantic"
 	"github.com/mad01/code-search-local/v2/internal/syncer"
-	"github.com/mad01/thismoon/kit/progstatus"
+	"github.com/mad01/moon-kit/progstatus"
 )
 
 var (

@@ -14,7 +14,7 @@ import (
 	"github.com/mad01/code-search-local/v2/internal/lexical"
 	"github.com/mad01/code-search-local/v2/internal/repo/config"
 	"github.com/mad01/code-search-local/v2/internal/worktree"
-	"github.com/mad01/thismoon/kit/llm"
+	"github.com/mad01/moon-kit/llm"
 )
 
 // csl_ask is the bulk reader: a question over the files a search selects,

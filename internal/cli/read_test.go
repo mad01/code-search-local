@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/mad01/thismoon/kit/cobratest"
+	"github.com/mad01/moon-kit/cobratest"
 )
 
 // setupReadRepos lays out two git repos whose names share a prefix,

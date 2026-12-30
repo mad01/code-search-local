@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/mad01/thismoon/kit/cobratest"
+	"github.com/mad01/moon-kit/cobratest"
 )
 
 // setupSyncE2ERepo creates a committed repo on main with a remote, the minimal

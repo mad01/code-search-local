@@ -37,8 +37,8 @@ corpus. `traces/` keeps every reply with the provider's usage. Git ignores
 ## Resuming a run
 
 A job is one case on one arm at one rep, and a round is one try at a job.
-The jobs run as a `kit/evalbatch` batch, which keeps each round as a
-durable run of `kit/workflow` in the run directory's `state/`. The paid
+The jobs run as a `moon-kit/evalbatch` batch, which keeps each round as a
+durable run of `moon-kit/workflow` in the run directory's `state/`. The paid
 call is the round's one step. The step saves what the
 call returned the moment it lands: the answer, the tokens, the latency, the
 served model and the attempts. A call that got a response is saved even
@@ -89,8 +89,8 @@ in flight.
 
 ## Backends
 
-The calls go through the shared `kit/llm` package, and the runner adds no
-transport of its own. `kit/llm` picks the backend in this order unless
+The calls go through the shared `moon-kit/llm` package, and the runner adds no
+transport of its own. `moon-kit/llm` picks the backend in this order unless
 `-via` names one. A LiteLLM proxy when `LITELLM_BASE_URL` is set
 (`LITELLM_API_KEY` is optional). Then the `claude` CLI when it is on PATH. Then OpenRouter when
 `OPENROUTER_API_KEY` is set. OpenRouter is last on purpose: a work machine

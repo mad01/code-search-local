@@ -909,4 +909,4 @@ Plain output is the bare version token — the cross-tool convention sibling too
 }
 ```
 
-The four values are injected at build time from `buildinfo.mk` at the repo root, which links them into `github.com/mad01/thismoon/buildinfo`. `make build` and `make install` set all four; a `go install` build with no ldflags falls back to the vcs stamps the Go toolchain records.
+The four values are injected at build time from `buildinfo.mk` at the repo root, which links them into `github.com/mad01/moon-kit/buildinfo`. `make build` and `make install` set all four; a `go install` build with no ldflags falls back to the vcs stamps the Go toolchain records.

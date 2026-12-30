@@ -1,6 +1,7 @@
 package main
 
 import (
+	"encoding/json"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -8,32 +9,46 @@ import (
 	"testing"
 )
 
+// thismoonVersion is the thismoon release the cases read. No package here
+// imports thismoon, so go.mod cannot pin it. A move to a newer release has to
+// check each case's facts and line numbers again.
+const thismoonVersion = "v0.1.0"
+
 // repoRootDir is the directory that holds repo's files, so the gates can
-// read a case's corpus without a csl search. A case's repo is a module of
-// this build: this checkout for csl's own cases, and thismoon in the module
-// cache, at the version go.mod pins.
+// read a case's corpus without a csl search: this checkout for csl's own
+// cases, and the module cache for thismoon.
 func repoRootDir(t *testing.T, repo string) string {
 	t.Helper()
-	module := modulePath(repo)
-	out, err := exec.Command("go", "list", "-m", "-f", "{{.Dir}}", module).Output()
-	if err != nil {
-		t.Fatalf("go list -m %s: %v", module, err)
+	switch repo {
+	case "mad01/code-search-local":
+		return goDir(t, ".", "list", "-m", "-json")
+	case defaultRepo:
+		// Run outside this module, so the download leaves its go.sum alone.
+		module := "github.com/" + repo + "@" + thismoonVersion
+		return goDir(t, t.TempDir(), "mod", "download", "-json", module)
 	}
-	root := strings.TrimSpace(string(out))
-	if root == "" {
-		t.Fatalf("module %s is not in the module cache; run go mod download", module)
-	}
-	return root
+	t.Fatalf("no known checkout for repo %s", repo)
+	return ""
 }
 
-// modulePath is the Go module of repo. This repo's module path ends in its
-// major version, which the repo name leaves out.
-func modulePath(repo string) string {
-	module := "github.com/" + repo
-	if repo == "mad01/code-search-local" {
-		return module + "/v2"
+// goDir runs a go command in dir and returns the Dir its JSON output names.
+func goDir(t *testing.T, dir string, args ...string) string {
+	t.Helper()
+	cmd := exec.Command("go", args...)
+	cmd.Dir = dir
+	out, err := cmd.Output()
+	if err != nil {
+		// go mod download -json reports its error on stdout.
+		t.Fatalf("go %s: %v\n%s", strings.Join(args, " "), err, out)
 	}
-	return module
+	var module struct{ Dir string }
+	if err := json.Unmarshal(out, &module); err != nil {
+		t.Fatalf("go %s: %v", strings.Join(args, " "), err)
+	}
+	if module.Dir == "" {
+		t.Fatalf("go %s named no directory", strings.Join(args, " "))
+	}
+	return module.Dir
 }
 
 // anchorCorpus builds a case's corpus from its anchors alone, read from the

@@ -10,9 +10,9 @@ import (
 	"github.com/mad01/code-search-local/v2/internal/refresh"
 	"github.com/mad01/code-search-local/v2/internal/repo/finder"
 	"github.com/mad01/code-search-local/v2/internal/search"
-	"github.com/mad01/thismoon/buildinfo"
-	"github.com/mad01/thismoon/kit/httpserve"
-	"github.com/mad01/thismoon/webkit"
+	"github.com/mad01/moon-kit/buildinfo"
+	"github.com/mad01/moon-kit/httpserve"
+	"github.com/mad01/moon-webkit"
 )
 
 // searcher is the search backend the HTTP handlers depend on. *Service is the

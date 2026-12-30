@@ -6,7 +6,7 @@ import (
 	"github.com/spf13/cobra"
 
 	"github.com/mad01/code-search-local/v2"
-	"github.com/mad01/thismoon/kit/agentdoc/agentcli"
+	"github.com/mad01/moon-kit/agentdoc/agentcli"
 )
 
 // docsClaudeMDFlag and docsCLIFlag hold --claude-md and --cli on the
@@ -23,7 +23,7 @@ func init() {
 // docsCommand is the shared agentcli `docs` command with one csl-only
 // addition: --claude-md prints the csl rules fragment instead of the operating
 // doc, so users can pipe it straight into their CLAUDE.md. The flag lives here
-// rather than in kit/agentdoc because no other component has such a snippet.
+// rather than in moon-kit/agentdoc because no other component has such a snippet.
 func docsCommand() *cobra.Command {
 	cmd := agentcli.DocsCommand(csl.OperatingDoc, csl.Facts())
 

@@ -3,8 +3,8 @@
 #
 #   csl-env.sh mcp                     (an MCP client's csl server)
 #
-# csl_ask hands its corpus to a hosted model through kit/llm, which picks the
-# provider from the environment. So pull exactly the variables kit/llm reads
+# csl_ask hands its corpus to a hosted model through moon-kit/llm, which picks the
+# provider from the environment. So pull exactly the variables moon-kit/llm reads
 # (llm.ProviderEnv) from the secrets file, export them, and exec csl;
 # recipes/lib/provider-env.sh says why. The claude CLI backend reads none of
 # them: it needs only claude on PATH. A test in internal/cli keeps the list

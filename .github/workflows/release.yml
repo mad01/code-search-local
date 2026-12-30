@@ -113,14 +113,14 @@ jobs:
         with:
           go-version-file: go.mod
 
-      # The buildinfo package comes from the github.com/mad01/thismoon
+      # The buildinfo package comes from the github.com/mad01/moon-kit
       # module; -X sets it by import path. checksums.txt covers every asset
       # so a single cosign verify-blob vouches for all of them.
       - name: Build the tarball and the MCP bundle
         run: |
           name=csl
           short_sha=$(git rev-parse --short HEAD)
-          buildinfo="github.com/mad01/thismoon/buildinfo"
+          buildinfo="github.com/mad01/moon-kit/buildinfo"
           ldflags="-X ${buildinfo}.Version=${TAG}-${short_sha}"
           ldflags="$ldflags -X ${buildinfo}.Commit=$(git rev-parse HEAD)"
           ldflags="$ldflags -X ${buildinfo}.Tag=${TAG}"

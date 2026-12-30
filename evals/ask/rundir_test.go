@@ -11,7 +11,7 @@ import (
 	"testing"
 
 	"github.com/mad01/code-search-local/v2/internal/ask"
-	"github.com/mad01/thismoon/kit/evalbatch"
+	"github.com/mad01/moon-kit/evalbatch"
 )
 
 func TestCheckResume(t *testing.T) {

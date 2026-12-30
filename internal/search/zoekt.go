@@ -15,7 +15,7 @@ import (
 
 	"github.com/mad01/code-search-local/v2/internal/repo/finder"
 	"github.com/mad01/code-search-local/v2/internal/symbols"
-	"github.com/mad01/thismoon/kit/cslignore"
+	"github.com/mad01/moon-kit/cslignore"
 )
 
 // IndexRepo indexes a single repo's working tree into the zoekt index directory.

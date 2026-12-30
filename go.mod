@@ -8,7 +8,8 @@ require (
 	github.com/gdamore/tcell/v2 v2.13.10
 	github.com/google/jsonschema-go v0.4.4
 	github.com/ktr0731/go-fuzzyfinder v0.9.0
-	github.com/mad01/thismoon v0.1.0
+	github.com/mad01/moon-kit v0.1.0
+	github.com/mad01/moon-webkit v0.1.0
 	github.com/mattn/go-runewidth v0.0.34
 	github.com/modelcontextprotocol/go-sdk v1.9.1
 	github.com/smacker/go-tree-sitter v0.0.0-20240827094217-dd81d9e9be82

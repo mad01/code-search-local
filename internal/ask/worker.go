@@ -6,7 +6,7 @@ import (
 	"strings"
 
 	"github.com/mad01/code-search-local/v2/internal/repo/config"
-	"github.com/mad01/thismoon/kit/llm"
+	"github.com/mad01/moon-kit/llm"
 )
 
 // backends are the names ask.backend accepts; empty auto-selects.
@@ -29,7 +29,7 @@ func SettingsFrom(cfg *config.Config) Settings {
 	return Settings{Backend: cfg.AskBackend(), Model: cfg.AskModel(), Effort: cfg.AskEffort()}
 }
 
-// Validate refuses a backend or effort kit/llm would not run, naming the
+// Validate refuses a backend or effort moon-kit/llm would not run, naming the
 // config key, so a typo in config.yaml reads as one and not as a provider
 // failure.
 func (s Settings) Validate() error {
@@ -51,7 +51,7 @@ func (s Settings) Validate() error {
 // NewWorker resolves the worker backend from the settings; observe, when
 // set, receives every exchange the backend makes. The claude CLI is allowed:
 // it answers on whatever account it is signed into. With nothing configured
-// the error is kit/llm's ErrNoBackend, which names what to set.
+// the error is moon-kit/llm's ErrNoBackend, which names what to set.
 func NewWorker(s Settings, observe func(llm.CallInfo)) (llm.Backend, error) {
 	if err := s.Validate(); err != nil {
 		return nil, err

@@ -10,10 +10,10 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/mad01/thismoon/kit/evalbatch"
+	"github.com/mad01/moon-kit/evalbatch"
 )
 
-// batchDef is the batch's fingerprint, which kit/evalbatch saves as the
+// batchDef is the batch's fingerprint, which moon-kit/evalbatch saves as the
 // run directory's batch.json with the first start time added: what the
 // jobs in its state were sent, so a resume that would send them something
 // else is refused (resumable). Grading is not in it: a row is graded when

@@ -8,8 +8,8 @@ import (
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 
 	"github.com/mad01/code-search-local/v2"
-	"github.com/mad01/thismoon/kit/agentdoc"
-	"github.com/mad01/thismoon/kit/mcptest"
+	"github.com/mad01/moon-kit/agentdoc"
+	"github.com/mad01/moon-kit/mcptest"
 )
 
 // semanticTools are the two tools gated on semantic.enabled in config.yaml.

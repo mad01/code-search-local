@@ -14,7 +14,7 @@ import (
 	"github.com/mad01/code-search-local/v2/internal/repo/config"
 	"github.com/mad01/code-search-local/v2/internal/search"
 	"github.com/mad01/code-search-local/v2/internal/semantic"
-	"github.com/mad01/thismoon/kit/progstatus"
+	"github.com/mad01/moon-kit/progstatus"
 )
 
 // runIndexDocs brings the docs index in step with semantic.docs.sources:

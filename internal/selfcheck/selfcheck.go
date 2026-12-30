@@ -22,8 +22,8 @@ import (
 	"github.com/mad01/code-search-local/v2/internal/repo/finder"
 	"github.com/mad01/code-search-local/v2/internal/search"
 	"github.com/mad01/code-search-local/v2/internal/semantic"
-	"github.com/mad01/thismoon/kit/doctor"
-	"github.com/mad01/thismoon/kit/llm"
+	"github.com/mad01/moon-kit/doctor"
+	"github.com/mad01/moon-kit/llm"
 )
 
 // Checks returns the csl check list. The first seven cover what csl needs to
@@ -445,7 +445,7 @@ func withPublishedNote(text, hash string) string {
 }
 
 // askBackend reports the worker csl_ask would answer with. Only a config
-// value kit/llm cannot run fails it: a backend or effort name that does not
+// value moon-kit/llm cannot run fails it: a backend or effort name that does not
 // exist. No backend at all is a note, not a failure, because search works
 // without one; so is a forced backend whose environment is missing, which
 // the note names. newWorker is ask.NewWorker outside tests.

@@ -14,10 +14,10 @@ import (
 	"time"
 
 	"github.com/mad01/code-search-local/v2/internal/ask"
-	"github.com/mad01/thismoon/kit/evalbatch"
-	"github.com/mad01/thismoon/kit/llm"
-	"github.com/mad01/thismoon/kit/progstatus"
-	"github.com/mad01/thismoon/kit/workflow"
+	"github.com/mad01/moon-kit/evalbatch"
+	"github.com/mad01/moon-kit/llm"
+	"github.com/mad01/moon-kit/progstatus"
+	"github.com/mad01/moon-kit/workflow"
 )
 
 // The fake backend's usage block, the same on every call.
@@ -27,7 +27,7 @@ const (
 	fakeLatency          = 25 * time.Millisecond
 )
 
-// fakeLLM stands in for every kit/llm backend: it answers at once, counts
+// fakeLLM stands in for every moon-kit/llm backend: it answers at once, counts
 // the calls, and never touches the network.
 type fakeLLM struct {
 	name   string // the backend name a run records
@@ -443,7 +443,7 @@ func TestRunBatchRefusesChangedBatch(t *testing.T) {
 }
 
 // TestJobID: a job's runs keep the ids a run directory from before
-// kit/evalbatch holds, so it still resumes. kit/evalbatch tests the id
+// moon-kit/evalbatch holds, so it still resumes. moon-kit/evalbatch tests the id
 // rule itself.
 func TestJobID(t *testing.T) {
 	j := job{arm: Arm{ID: "haiku55"}, c: Case{ID: "belt-validmode"}, rep: 1}

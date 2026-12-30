@@ -12,7 +12,7 @@ import (
 
 	"github.com/mad01/code-search-local/v2/internal/repo/finder"
 	"github.com/mad01/code-search-local/v2/internal/search/gittest"
-	"github.com/mad01/thismoon/kit/firstlaunchtest"
+	"github.com/mad01/moon-kit/firstlaunchtest"
 )
 
 // TestGitOutput_HungGitIsKilledAtTheBound: a git that hangs is killed at the

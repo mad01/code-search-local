@@ -12,7 +12,7 @@ import (
 	"github.com/mad01/code-search-local/v2/internal/repo/finder"
 	"github.com/mad01/code-search-local/v2/internal/search"
 	"github.com/mad01/code-search-local/v2/internal/syncer"
-	"github.com/mad01/thismoon/kit/notify"
+	"github.com/mad01/moon-kit/notify"
 )
 
 // repoLookupInput is the typed input for the csl_repo_lookup tool. Every

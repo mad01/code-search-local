@@ -16,8 +16,8 @@ import (
 	"github.com/mad01/code-search-local/v2/internal/refresh"
 	"github.com/mad01/code-search-local/v2/internal/repo/config"
 	"github.com/mad01/code-search-local/v2/internal/web"
-	"github.com/mad01/thismoon/buildinfo"
-	"github.com/mad01/thismoon/kit/httpserve"
+	"github.com/mad01/moon-kit/buildinfo"
+	"github.com/mad01/moon-kit/httpserve"
 )
 
 var webPortFlag int

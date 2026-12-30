@@ -13,7 +13,7 @@ import (
 	"time"
 
 	"github.com/mad01/code-search-local/v2/internal/repo/finder"
-	"github.com/mad01/thismoon/kit/firstlaunchtest"
+	"github.com/mad01/moon-kit/firstlaunchtest"
 )
 
 const hungRemoteURL = "git@localhost:fake/repo.git"

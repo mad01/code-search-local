@@ -17,8 +17,8 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/mad01/thismoon/kit/evalbatch"
-	"github.com/mad01/thismoon/kit/progstatus"
+	"github.com/mad01/moon-kit/evalbatch"
+	"github.com/mad01/moon-kit/progstatus"
 )
 
 func main() {

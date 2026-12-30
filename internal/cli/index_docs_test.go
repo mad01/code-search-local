@@ -15,8 +15,8 @@ import (
 	"github.com/mad01/code-search-local/v2/internal/mcpserver"
 	"github.com/mad01/code-search-local/v2/internal/repo/config"
 	"github.com/mad01/code-search-local/v2/internal/semantic"
-	"github.com/mad01/thismoon/kit/mcptest"
-	"github.com/mad01/thismoon/kit/progstatus"
+	"github.com/mad01/moon-kit/mcptest"
+	"github.com/mad01/moon-kit/progstatus"
 )
 
 // docsDisabledLine is the start of the line every docs command prints while
