@@ -13,7 +13,7 @@ import (
 	"github.com/mad01/code-search-local/v2/internal/ask"
 	"github.com/mad01/code-search-local/v2/internal/repo/config/configtest"
 	"github.com/mad01/code-search-local/v2/internal/search"
-	"github.com/mad01/thismoon/kit/llm"
+	"github.com/mad01/moon-kit/llm"
 )
 
 func TestCheckAskRequest(t *testing.T) {

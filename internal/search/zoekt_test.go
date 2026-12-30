@@ -12,7 +12,7 @@ import (
 	"testing"
 
 	"github.com/mad01/code-search-local/v2/internal/repo/finder"
-	"github.com/mad01/thismoon/kit/cslignore"
+	"github.com/mad01/moon-kit/cslignore"
 )
 
 // setupTestRepo creates a temp directory with a known file structure and
@@ -109,7 +109,7 @@ func TestIndexRepo(t *testing.T) {
 }
 
 // TestIndexRepoFilesTakesTheSharedSizeLimit pins the lexical index to
-// kit/cslignore's SizeMax, the limit belt's large-read guard reads to pass
+// moon-kit/cslignore's SizeMax, the limit belt's large-read guard reads to pass
 // a file csl leaves out: a file of exactly SizeMax bytes goes to the index,
 // and one byte more does not.
 func TestIndexRepoFilesTakesTheSharedSizeLimit(t *testing.T) {

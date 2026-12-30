@@ -8,7 +8,7 @@ import (
 	"github.com/mad01/code-search-local/v2"
 	pb "github.com/mad01/code-search-local/v2/internal/daemon/proto"
 	"github.com/mad01/code-search-local/v2/internal/search"
-	"github.com/mad01/thismoon/kit/agentdoc"
+	"github.com/mad01/moon-kit/agentdoc"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/credentials/insecure"

@@ -1,8 +1,8 @@
-# Build metadata, injected into the github.com/mad01/thismoon/buildinfo
+# Build metadata, injected into the github.com/mad01/moon-kit/buildinfo
 # package at link time. That package comes in as a module dependency; -X sets
 # it by import path, so it works from the module cache too.
 #
-# Copied from the thismoon root. Include it from the Makefile, then link with
+# Copied from the moon-kit root. Include it from the Makefile, then link with
 # the flags:
 #
 #     include buildinfo.mk
@@ -13,7 +13,7 @@
 # Release tags are plain vX.Y.Z. Every git command falls back to an empty value
 # outside a checkout, so a build from `git archive` output still links.
 
-BUILDINFO_PKG := github.com/mad01/thismoon/buildinfo
+BUILDINFO_PKG := github.com/mad01/moon-kit/buildinfo
 
 GIT_COMMIT := $(shell git rev-parse --short HEAD 2>/dev/null || echo "dev")
 GIT_SHA    := $(shell git rev-parse HEAD 2>/dev/null)

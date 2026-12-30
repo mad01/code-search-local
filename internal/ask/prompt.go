@@ -5,7 +5,7 @@
 // It owns the worker's instructions and message format, the corpus caps,
 // the worker calls, and their list price. The search that selects the files
 // stays with the search surfaces (internal/mcpserver runs it the way
-// csl_search_multi does), and the backend comes from kit/llm. The csl_ask
+// csl_search_multi does), and the backend comes from moon-kit/llm. The csl_ask
 // eval (evals/ask) imports the prompt and the message format
 // from here, so a measured result stays tied to the wording the tool sends.
 package ask

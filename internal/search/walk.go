@@ -8,7 +8,7 @@ import (
 	"strings"
 
 	"github.com/mad01/code-search-local/v2/internal/gitcmd"
-	"github.com/mad01/thismoon/kit/cslignore"
+	"github.com/mad01/moon-kit/cslignore"
 )
 
 // WalkFile is one regular file the repo walk visits.
@@ -27,7 +27,7 @@ type WalkFile struct {
 // generated trees, a linked worktree's .git pointer file, untracked files
 // under an allowed hidden directory, anything that is not a regular file,
 // files over sizeMax bytes, and paths the repo's .cslignore matches. The
-// directory names and the .cslignore matcher live in kit/cslignore, which
+// directory names and the .cslignore matcher live in moon-kit/cslignore, which
 // belt's large-read guard reads too. A file under an allowed hidden
 // directory counts only when git tracks it, so local-only litter (a
 // gitignored .claude/settings.local.json) stays out. hiddenDirs names
@@ -135,7 +135,7 @@ func TrackedFiles(root string) (map[string]bool, error) {
 }
 
 // IndexSizeMax is the largest file, in bytes, the lexical index takes:
-// kit/cslignore's SizeMax, which IndexRepoFiles hands zoekt's builder too,
+// moon-kit/cslignore's SizeMax, which IndexRepoFiles hands zoekt's builder too,
 // so a walk made outside the indexer sees the same files the index holds.
 func IndexSizeMax() int64 {
 	return cslignore.SizeMax

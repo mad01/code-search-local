@@ -6,7 +6,7 @@ import (
 	"testing"
 
 	"github.com/mad01/code-search-local/v2/internal/repo/config"
-	"github.com/mad01/thismoon/kit/confdir/confdirtest"
+	"github.com/mad01/moon-kit/confdir/confdirtest"
 )
 
 // Isolate moves HOME and the XDG roots under home for the rest of the test

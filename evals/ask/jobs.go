@@ -9,11 +9,11 @@ import (
 	"sync"
 	"time"
 
-	"github.com/mad01/thismoon/kit/evalbatch"
-	"github.com/mad01/thismoon/kit/llm"
+	"github.com/mad01/moon-kit/evalbatch"
+	"github.com/mad01/moon-kit/llm"
 )
 
-// batch is one selection's jobs, asked as a kit/evalbatch batch in the run
+// batch is one selection's jobs, asked as a moon-kit/evalbatch batch in the run
 // directory: the package keeps each round of a job as a durable run, so a
 // finished round's call is saved once and survives a kill, and a rerun
 // gives a job whose latest round ended in an error row a new round, until

@@ -8,7 +8,7 @@ import (
 
 	"github.com/BurntSushi/toml"
 
-	"github.com/mad01/thismoon/kit/llm"
+	"github.com/mad01/moon-kit/llm"
 )
 
 // envCall matches the line in csl-env.sh that hands the shared helper
@@ -16,8 +16,8 @@ import (
 var envCall = regexp.MustCompile(`(?m)^export_provider_env ([A-Z_ ]+)$`)
 
 // TestEnvScriptPullsProviderEnv keeps recipes/csl/csl-env.sh, the launcher an
-// MCP host starts csl through, in step with kit/llm: the script must pull
-// exactly the variables kit/llm reads, or a csl_ask call from an MCP client
+// MCP host starts csl through, in step with moon-kit/llm: the script must pull
+// exactly the variables moon-kit/llm reads, or a csl_ask call from an MCP client
 // finds no backend that a shell finds.
 func TestEnvScriptPullsProviderEnv(t *testing.T) {
 	script := readRecipeFile(t, "csl-env.sh")

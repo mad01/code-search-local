@@ -8,13 +8,13 @@ import (
 	"os"
 
 	"github.com/mad01/code-search-local/v2/internal/repo/repopath"
-	"github.com/mad01/thismoon/kit/cslask"
+	"github.com/mad01/moon-kit/cslask"
 )
 
 // The corpus caps: what a call gets when it names none, and the most it may
 // ask for. The defaults keep a call near the size the eval measured; the
 // ceilings keep one call inside a worker's context window. The line caps
-// live in kit/cslask, which belt reads to size the csl_ask calls it hands
+// live in moon-kit/cslask, which belt reads to size the csl_ask calls it hands
 // over.
 const (
 	DefaultMaxFiles = 20

@@ -10,7 +10,7 @@ import (
 
 	"github.com/mad01/code-search-local/v2"
 	"github.com/mad01/code-search-local/v2/internal/repo/finder"
-	"github.com/mad01/thismoon/kit/confdir/confdirtest"
+	"github.com/mad01/moon-kit/confdir/confdirtest"
 )
 
 func TestLoadFrom(t *testing.T) {

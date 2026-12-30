@@ -20,7 +20,7 @@ import (
 
 	"github.com/mad01/code-search-local/v2/internal/repo/config"
 	"github.com/mad01/code-search-local/v2/internal/repo/finder"
-	"github.com/mad01/thismoon/kit/repofind"
+	"github.com/mad01/moon-kit/repofind"
 )
 
 // Root returns the root of the linked worktree that holds path, walking up

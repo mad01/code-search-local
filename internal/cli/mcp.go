@@ -12,8 +12,8 @@ import (
 	"github.com/mad01/code-search-local/v2/internal/ask"
 	"github.com/mad01/code-search-local/v2/internal/mcpserver"
 	"github.com/mad01/code-search-local/v2/internal/repo/config"
-	"github.com/mad01/thismoon/buildinfo"
-	"github.com/mad01/thismoon/kit/agentdoc"
+	"github.com/mad01/moon-kit/agentdoc"
+	"github.com/mad01/moon-kit/buildinfo"
 )
 
 var mcpCmd = &cobra.Command{

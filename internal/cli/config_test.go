@@ -14,7 +14,7 @@ import (
 	"github.com/mad01/code-search-local/v2/internal/mcpformat"
 	"github.com/mad01/code-search-local/v2/internal/repo/config"
 	"github.com/mad01/code-search-local/v2/internal/repo/config/configtest"
-	"github.com/mad01/thismoon/kit/llm"
+	"github.com/mad01/moon-kit/llm"
 )
 
 // runConfigCmd points HOME at a temp dir so the test never reads the real

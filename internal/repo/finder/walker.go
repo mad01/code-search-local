@@ -8,7 +8,7 @@ import (
 	"sync"
 
 	"github.com/mad01/code-search-local/v2/internal/repo/catalogspec"
-	"github.com/mad01/thismoon/kit/repofind"
+	"github.com/mad01/moon-kit/repofind"
 )
 
 const numWorkers = 32

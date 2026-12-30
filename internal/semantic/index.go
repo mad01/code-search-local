@@ -17,7 +17,7 @@ import (
 	"github.com/mad01/code-search-local/v2/internal/grammar"
 	"github.com/mad01/code-search-local/v2/internal/repo/finder"
 	"github.com/mad01/code-search-local/v2/internal/search"
-	"github.com/mad01/thismoon/kit/cslignore"
+	"github.com/mad01/moon-kit/cslignore"
 )
 
 // indexDirName is the semantic index's directory inside csl's state

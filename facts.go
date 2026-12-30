@@ -1,12 +1,12 @@
 package csl
 
 import (
-	"github.com/mad01/thismoon/kit/agentdoc"
-	"github.com/mad01/thismoon/kit/llm"
+	"github.com/mad01/moon-kit/agentdoc"
+	"github.com/mad01/moon-kit/llm"
 )
 
 // DefaultAskModel is the worker model csl_ask and `csl ask` answer with when
-// ask.model is unset: kit/llm's default, the cheapest current Claude. The
+// ask.model is unset: moon-kit/llm's default, the cheapest current Claude. The
 // csl_ask eval found it gets the facts right where larger models only add
 // tokens.
 const DefaultAskModel = llm.DefaultModel

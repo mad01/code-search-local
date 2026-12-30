@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/mad01/thismoon/kit/confdir"
-	"github.com/mad01/thismoon/kit/envdefault"
+	"github.com/mad01/moon-kit/confdir"
+	"github.com/mad01/moon-kit/envdefault"
 )
 
 // Component is the name csl resolves its config and state directories

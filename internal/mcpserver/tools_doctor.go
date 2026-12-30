@@ -6,7 +6,7 @@ import (
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 
 	"github.com/mad01/code-search-local/v2/internal/selfcheck"
-	"github.com/mad01/thismoon/kit/doctor"
+	"github.com/mad01/moon-kit/doctor"
 )
 
 // doctorInput is the typed input for the csl_doctor tool: the checks take no

@@ -14,9 +14,9 @@ import (
 
 	"github.com/mad01/code-search-local/v2"
 	"github.com/mad01/code-search-local/v2/internal/repo/finder"
-	"github.com/mad01/thismoon/kit/confdir"
-	"github.com/mad01/thismoon/kit/envdefault"
-	"github.com/mad01/thismoon/kit/repofind"
+	"github.com/mad01/moon-kit/confdir"
+	"github.com/mad01/moon-kit/envdefault"
+	"github.com/mad01/moon-kit/repofind"
 )
 
 const configFileName = "config.yaml"
@@ -90,7 +90,7 @@ type MCPConfig struct {
 // reports it (the same posture as mcp.response_format).
 type AskConfig struct {
 	// Backend forces one provider: litellm, claude, or openrouter. Empty
-	// auto-selects in kit/llm's order: a LiteLLM proxy, then the claude CLI
+	// auto-selects in moon-kit/llm's order: a LiteLLM proxy, then the claude CLI
 	// on PATH, then OpenRouter.
 	Backend string `yaml:"backend"`
 	// Model is the canonical Anthropic model id, which each backend

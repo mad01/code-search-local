@@ -13,7 +13,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/mad01/thismoon/kit/firstlaunchtest"
+	"github.com/mad01/moon-kit/firstlaunchtest"
 )
 
 // Log is the record of the stand-in git's calls: one line per call with its

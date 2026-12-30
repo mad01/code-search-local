@@ -94,7 +94,7 @@ footer, means matching files were never read. A query relaxed the way
 csl_search relaxes one keeps its files and is named under relaxed and in the
 footer.
 
-The worker is picked the way kit/llm picks one, unless `ask.backend` forces
+The worker is picked the way moon-kit/llm picks one, unless `ask.backend` forces
 it. A LiteLLM proxy comes first when LITELLM_BASE_URL is set (with
 LITELLM_API_KEY when the proxy wants one). Next is the claude CLI when
 `claude` is on PATH, which needs no variable and answers on whatever account

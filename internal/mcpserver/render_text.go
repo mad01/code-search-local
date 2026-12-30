@@ -8,8 +8,8 @@ import (
 
 	"github.com/mad01/code-search-local/v2/internal/lexical"
 	"github.com/mad01/code-search-local/v2/internal/search"
-	"github.com/mad01/thismoon/kit/cslask"
-	"github.com/mad01/thismoon/kit/doctor"
+	"github.com/mad01/moon-kit/cslask"
+	"github.com/mad01/moon-kit/doctor"
 )
 
 // Text renderers for the tools whose output has a shape worth more than a

@@ -5,7 +5,7 @@ import (
 	"testing"
 
 	"github.com/mad01/code-search-local/v2"
-	"github.com/mad01/thismoon/kit/cobratest"
+	"github.com/mad01/moon-kit/cobratest"
 )
 
 func TestDocsClaudeMDPrintsSnippet(t *testing.T) {

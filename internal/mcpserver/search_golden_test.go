@@ -12,7 +12,7 @@ import (
 	"github.com/mad01/code-search-local/v2/internal/lexical"
 	"github.com/mad01/code-search-local/v2/internal/repo/finder"
 	"github.com/mad01/code-search-local/v2/internal/search"
-	"github.com/mad01/thismoon/kit/mcptest"
+	"github.com/mad01/moon-kit/mcptest"
 )
 
 // goldenPath holds the csl_search output the golden test pins. Set

@@ -9,7 +9,7 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/mad01/thismoon/kit/llm"
+	"github.com/mad01/moon-kit/llm"
 )
 
 // fakeLLM stands in for a provider: each call reports fixed usage to its
