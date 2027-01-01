@@ -269,6 +269,7 @@ Your program needs cgo (the tree-sitter grammars are C), the `git` binary on `PA
 make build    # ./csl binary, version metadata stamped in
 make test     # recipe helper tests, then go test -timeout 120s ./... (a fake embedder, no Ollama needed)
 make lint     # golangci-lint run ./...
+make llms     # llms.txt lists every doc and every link in it resolves
 ```
 
 Further docs:

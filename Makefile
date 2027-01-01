@@ -7,7 +7,7 @@ include buildinfo.mk
 # Shell tests for the recipe helpers, such as recipes/lib/provider-env-test.sh.
 RECIPE_TESTS := $(wildcard recipes/*/*-test.sh)
 
-.PHONY: build install resign clean test test-recipes tidy fmt lint check
+.PHONY: build install resign clean test test-recipes tidy fmt lint llms check
 
 # csl needs cgo: the tree-sitter grammars compile as C. cgo is on by default
 # in a native build, so nothing sets it here; a cross build has to.
@@ -47,8 +47,13 @@ fmt:
 lint:
 	golangci-lint run ./...
 
+# llms.txt is the docs index: every doc has a line in it and every link resolves.
+# CI runs this target in a job without Go.
+llms:
+	bash .github/scripts/llms-check.sh
+
 clean:
 	rm -f $(BIN)
 
 # The gate: a change is done when this passes after the last edit.
-check: build test lint
+check: build test lint llms
