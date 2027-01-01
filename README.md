@@ -1,6 +1,6 @@
 # csl
 
-![csl: fast code search over your local git checkouts. A pixel art fox holds a magnifying glass with code in it.](docs/banner.png)
+![csl: fast code search over your local git checkouts. A hand-drawn style fox holds a magnifying glass by a stack of pages.](docs/banner.png)
 
 Local code search over your git checkouts. A CLI, a localhost web UI, and an MCP stdio server for Claude Code, all backed by [zoekt](https://github.com/sourcegraph/zoekt). For people who want fast cross-repo `grep`, and for agents that need to search, resolve repo paths, and read files without shelling out.
 
