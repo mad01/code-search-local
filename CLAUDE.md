@@ -344,11 +344,14 @@ needs no native libs — it goes over HTTP to a local Ollama server
 (semantic/hybrid features only; lexical search has no Ollama dependency).
 
 ```bash
+make check    # build, test and lint: the gate
 make build    # ./csl binary (build metadata via ldflags, from buildinfo.mk)
 make install  # build + cp to $PREFIX/csl (default ~/code/bin) + codesign
 make test     # test-recipes, then go test -timeout 120s ./... (unit tests use a fake embedder, no ollama needed)
 make lint     # golangci-lint run ./...
 ```
+
+A change is done when `make check` passes after the last edit. Report its last lines and its exit code.
 
 **Tests and hand runs stay off the real config and state.** In a test
 binary, `csl.GuardTestPath` panics when the state directory or the default
